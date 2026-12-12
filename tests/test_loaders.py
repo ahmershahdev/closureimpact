@@ -13,6 +13,7 @@ from closureimpact.data import loader_for
     [
         (Exchange.PSX, "PKR", date(2022, 11, 9)),
         (Exchange.DFM, "AED", date(2025, 1, 1)),
+        (Exchange.QSE, "QAR", date(2024, 3, 3)),
         (Exchange.TADAWUL, "SAR", date(2025, 2, 23)),
     ],
 )

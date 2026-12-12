@@ -10,7 +10,7 @@ ROW = "PSX,2022-11-09,2022-11-08,Iqbal Day,surprise,https://example.org/notice\n
 
 
 def test_reviewed_psx_register() -> None:
-    planned, surprise = load_register(Exchange.PSX)
+    planned, surprise, *_ = load_register(Exchange.PSX)
     assert planned.kind == ClosureKind.PLANNED
     assert planned.notice_days == 62
     assert surprise.date == date(2022, 11, 9)
