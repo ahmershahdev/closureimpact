@@ -79,3 +79,11 @@ def test_audit_rejects_incomplete_calendar_and_positive_closed_volume(tmp_path: 
     (tmp_path / "QSE-volume.csv").write_text("date,volume\n2024-03-03,125\n", encoding="utf-8")
     with pytest.raises(ValueError, match="positive volume"):
         load_study(manifest)
+
+
+def test_manifest_input_paths_stay_in_study_directory(tmp_path: Path) -> None:
+    manifest = _manifest(tmp_path)
+    config = manifest.read_text(encoding="utf-8")
+    manifest.write_text(config.replace("PSX-volume.csv", "../PSX-volume.csv"), encoding="utf-8")
+    with pytest.raises(ValueError, match="inside the study directory"):
+        load_study(manifest)

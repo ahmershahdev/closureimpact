@@ -23,7 +23,7 @@ complete session coverage and the notice register for the events selected for an
 Assign planned or surprise using the announcement and prior schedule. Notice length is
 recorded separately. Supply a row per trading session lost in a multi-day closure.
 
-Save a manifest beside the volume and calendar files. TOML dates are unquoted.
+Save a manifest beside the volume and calendar files, and use relative paths within that directory. TOML dates are unquoted.
 
 ```toml
 start = 2022-01-01
