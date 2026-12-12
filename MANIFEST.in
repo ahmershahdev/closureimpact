@@ -1,6 +1,9 @@
 include AGENTS.md CITATION.cff CODE_OF_CONDUCT.md CONTRIBUTING.md SECURITY.md
 include app.py mkdocs.yml uv.lock
+include Dockerfile compose.yml .dockerignore
 include .streamlit/config.toml
+include deploy/nginx.conf qa/smoke.py
 graft app_assets
 graft docs
 graft website
+global-exclude *.py[cod]

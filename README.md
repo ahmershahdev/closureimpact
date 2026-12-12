@@ -37,6 +37,9 @@ causal inference with pgmpy and uncertainty evaluation with skpro.
 
 ## Status
 
+Version 1.1.0 includes the redesigned research report, four-market synthetic benchmark,
+and verified local Docker preview. [GitHub releases](https://github.com/ahmershahdev/closureimpact/releases)
+
 Version 1.0.0 covers M1 through M4. M5 completes the four-market comparison software and
 synthetic benchmark. The real-data study is tracked in [M6](docs/roadmap.md#m6-empirical-multi-market-study).
 
@@ -57,6 +60,13 @@ demonstrated on simulated data and can use authorized local exports.
 | M5 Multi-market evidence and replication | Complete | Four-market software and synthetic benchmark ready for testing. |
 | M6 Empirical multi-market study | Pending data access | Run and publish the authorized comparison. |
 | M7 Testing and release hardening | Complete | Container preview, browser coverage, and upload security. |
+
+## Project material
+
+- [Portfolio project](https://ahmershah.dev/projects/closureimpact)
+- [Video walkthrough](https://ahmershah.dev/projects/closureimpact/walkthrough-720.mp4)
+- [Case study on the report, estimators, and verification](https://ahmershah.dev/blogs/closureimpact-case-study-market-closure-volume)
+- [Article on the donor-shock simulation](https://ahmershah.dev/blogs/a-trading-rebound-can-fail-its-own-checks)
 
 ## Multi-market research
 

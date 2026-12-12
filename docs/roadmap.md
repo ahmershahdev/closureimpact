@@ -70,4 +70,4 @@ The study depends on authorized historical trading volumes and permission to pub
 ## M8 Research report and portfolio release
 
 - [x] Improve the report’s reading layout, navigation, and presentation of uncertainty
-- [ ] Publish the portfolio case study, article, walkthrough, and v1.1.0 release
+- [x] Publish the portfolio case study, article, walkthrough, and v1.1.0 release
