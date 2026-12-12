@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: Please cite ClosureImpact when using it in research.
+title: ClosureImpact
+type: software
+authors:
+  - given-names: Ahmer
+    family-names: Shah
+version: 1.0.0
+date-released: '2026-12-12'
+license: MIT
+repository-code: https://github.com/ahmershahdev/closureimpact
+abstract: Open-source research software for estimating shifts in trading volume around market closures.
