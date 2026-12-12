@@ -19,13 +19,13 @@ announced only a day or two ahead.
 
 ## Status
 
-M1 and M2 are complete. The first PSX case study gives a single-market estimate for the
-November 2022 Iqbal Day closure. The comparison workflow adds Saudi Exchange and Dubai
-Financial Market, calendar-aligned difference-in-differences and synthetic control, and
-planned and surprise groups by days of notice. The comparison estimators are tested on
-simulated effects and accept authorized local market data.
+M1 through M3 are complete. The first PSX case study covers the November 2022 Iqbal Day
+closure. The comparison workflow uses common trading sessions across PSX, Saudi Exchange
+and Dubai Financial Market. The robustness table shows failed and unavailable checks
+and reports Holm-adjusted p-values. The comparisons and volume accounting are
+demonstrated on simulated data and can use authorized local exports.
 [PSX estimate](docs/results/psx-iqbal-day-2022.md) · [Comparison workflow](docs/comparisons.md) ·
-[Analysis plan](docs/analysis-plan.md) · [Roadmap](docs/roadmap.md)
+[Robustness results](docs/robustness.md) · [Analysis plan](docs/analysis-plan.md) · [Roadmap](docs/roadmap.md)
 
 | Milestone | Target | Result |
 |---|---|---|
