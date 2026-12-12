@@ -18,6 +18,21 @@
   <meta property="og:url" content="{{ page.canonical_url | e }}">
   <meta property="og:image" content="https://closureimpact.ahmershah.dev/assets/social.png">
   <meta property="og:image:alt" content="ClosureImpact market research">
+  <meta name="author" content="Syed Ahmer Shah">
+  <meta property="og:site_name" content="ClosureImpact">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page.title | e }} | ClosureImpact">
+  <meta name="twitter:description" content="{{ page.meta.description | default('ClosureImpact research results, methods and limitations.', true) | e }}">
+  <meta name="twitter:image" content="https://closureimpact.ahmershah.dev/assets/social.png">
+  <meta name="twitter:image:alt" content="ClosureImpact market research">
   {% endif %}
+{% endblock %}
+
+{% block footer %}
+  <p>Maintained by <a href="https://ahmershah.dev/" rel="author">Syed Ahmer Shah</a> · <a href="mailto:support@ahmershah.dev">support@ahmershah.dev</a></p>
+  <p>&copy; 2026 Syed Ahmer Shah · <a href="https://github.com/ahmershahdev/closureimpact/blob/main/LICENSE">MIT License</a></p>
+  {{ super() }}
 {% endblock %}
