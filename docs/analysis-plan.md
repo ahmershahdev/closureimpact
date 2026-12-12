@@ -1,0 +1,50 @@
+# Analysis plan
+
+## 2026-12-12 · M1 specification
+
+Freeze the event, windows and model before compiling the Ready Market series or estimating the
+effect. The first case is the one-session Pakistan Stock Exchange closure on 9 November 2022 for
+Allama Iqbal Day. The exchange announced it on 8 November. Its original November schedule
+included trading on 9 November. [Closure notice](https://dps.psx.com.pk/download/attachment/197606-1.pdf) ·
+[Original November schedule](https://www.psx.com.pk/psx/files/?file=196706-1.pdf)
+
+### Outcome and windows
+
+Use daily shares traded in the PSX Ready Market. Use trading dates in Karachi. The primary
+outcome is the mean log-volume difference over the first three open sessions after the closure
+compared with model predictions for normal trading. Report the three sessions before the closure
+as a separate comparison. The announcement came during that pre-event window, and the
+date alone cannot establish which trades followed the announcement. Exponentiate the contrasts
+to report percentage differences in geometric mean daily volume.
+
+Use the 20 scheduled trading sessions immediately before the three-session pre-event
+window as the baseline. Reconcile expected sessions with the
+[October schedule](https://www.psx.com.pk/psx/files/?file=193352-1.pdf) and the
+[November schedule amendment](https://dps.psx.com.pk/download/attachment/197620-1.pdf).
+For this case, the baseline is 7 October through 3 November, the pre-event dates are 4, 7
+and 8 November, and the post-event dates are 10, 11 and 14 November. A missing or
+nonpositive observation in any required session blocks the estimate.
+
+### Model and identification
+
+Fit ordinary least squares on baseline log volume with weekday indicators and a linear
+calendar-time trend. The `closureimpact.design` graph treats weekday and calendar time as
+common causes of closure exposure and volume. The adjustment set is the minimal
+d-separator after removing arrows out of closure exposure. Anticipation is downstream of
+the decision to close and is included in the effect without conditioning on it. The
+single exchange fixes market identity.
+
+The design assumes the baseline trend and weekday pattern would have held in the event
+window without the closure. The national holiday may affect activity outside the exchange,
+and coincident local news may move volume independently. With one closure and no comparison
+exchange, the contrast is evidence about abnormal volume around the event and cannot isolate
+the closure decision from these other changes.
+
+### Uncertainty and validation
+
+Use 95% Student-t prediction intervals for the average log-volume contrasts. Include
+uncertainty about the estimated baseline and residual variation among the event sessions.
+These intervals assume independent, homoskedastic errors with a normal distribution.
+Report baseline residual dispersion and first-order autocorrelation. Report both window
+estimates regardless of sign or significance, and apply the estimator to real data only
+after known-effect recovery checks pass on synthetic data.
