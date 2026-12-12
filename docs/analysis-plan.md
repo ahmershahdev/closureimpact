@@ -90,3 +90,9 @@ Define the family of post-closure tests before inspecting, sorting or hiding row
 Apply Holm correction to the whole family at the stated alpha level. The two-sided
 model-based p-values use the sampling assumptions of the corresponding intervals.
 Placebo probabilities and diagnostic tests each retain their own interpretations.
+
+Fit the weekday-and-trend volume model on an initial span of ordinary sessions.
+Use skpro lognormal distributions with log-scale dispersion from the fitted model.
+Measure empirical 50%, 80% and 95% coverage on later ordinary sessions. The exact
+binomial comparison assumes independent coverage hits. Use the 80% interval as the
+primary calibration diagnostic and flag a binomial p-value below 0.05.

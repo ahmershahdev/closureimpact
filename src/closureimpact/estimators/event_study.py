@@ -52,6 +52,22 @@ def _log_volume(volume: pd.Series[float]) -> FloatArray:
     return np.asarray(np.log(values), dtype=np.float64)
 
 
+def _weekday_design(
+    dates: pd.DatetimeIndex,
+    origin: pd.Timestamp,
+    weekday_levels: list[int],
+) -> FloatArray:
+    if not set(dates.day_of_week).issubset(weekday_levels):
+        raise ValueError("Baseline does not cover event weekdays")
+    return np.column_stack(
+        [
+            np.ones(len(dates)),
+            (dates - origin).days.to_numpy(dtype=float) / 7,
+            *(dates.day_of_week == weekday for weekday in weekday_levels[1:]),
+        ]
+    ).astype(np.float64)
+
+
 class WindowEstimator(BaseEstimator):  # type: ignore[misc]
     _estimates: dict[Window, WindowEstimate]
     _diagnostics: dict[str, float]
@@ -95,24 +111,15 @@ class EventStudy(WindowEstimator):
         weekday_levels = sorted(set(baseline_dates.day_of_week))
         origin = baseline_dates[0]
 
-        def design(dates: pd.DatetimeIndex) -> FloatArray:
-            if not set(dates.day_of_week).issubset(weekday_levels):
-                raise ValueError("Baseline does not cover event weekdays")
-            return np.column_stack(
-                [
-                    np.ones(len(dates)),
-                    (dates - origin).days.to_numpy(dtype=float) / 7,
-                    *(dates.day_of_week == weekday for weekday in weekday_levels[1:]),
-                ]
-            ).astype(np.float64)
-
-        predictors = design(baseline_dates)
+        predictors = _weekday_design(baseline_dates, origin, weekday_levels)
         result = sm.OLS(_log_volume(baseline), predictors).fit()
         if np.linalg.matrix_rank(predictors) != predictors.shape[1]:
             raise ValueError("Baseline trend and weekday model is not identified")
 
         def estimate(observed: pd.Series[float]) -> WindowEstimate:
-            average_design = design(_session_index(observed)).mean(axis=0)
+            average_design = _weekday_design(_session_index(observed), origin, weekday_levels).mean(
+                axis=0
+            )
             effect = float(_log_volume(observed).mean() - average_design @ result.params)
             variance = float(
                 average_design @ result.cov_params() @ average_design + result.scale / len(observed)
