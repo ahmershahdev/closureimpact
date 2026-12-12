@@ -31,6 +31,16 @@
   {% endif %}
 {% endblock %}
 
+{% block search_button %}
+  {% if 'search' in config.plugins %}
+    <li class="nav-item">
+      <a href="#mkdocs_search_modal" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+        <i class="fa fa-search" aria-hidden="true"></i> Search
+      </a>
+    </li>
+  {% endif %}
+{% endblock %}
+
 {% block footer %}
   <p>Maintained by <a href="https://ahmershah.dev/" rel="author">Syed Ahmer Shah</a> · <a href="mailto:support@ahmershah.dev">support@ahmershah.dev</a></p>
   <p>&copy; 2026 Syed Ahmer Shah · <a href="https://github.com/ahmershahdev/closureimpact/blob/main/LICENSE">MIT License</a></p>

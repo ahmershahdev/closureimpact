@@ -24,6 +24,7 @@ services:
       target: explorer
     environment:
       STREAMLIT_SERVER_BASE_URL_PATH: explorer
+      STREAMLIT_SERVER_FILE_WATCHER_TYPE: none
       CLOSUREIMPACT_CLAMD_HOST: scanner
     depends_on:
       scanner:

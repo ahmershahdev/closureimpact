@@ -8,7 +8,9 @@ ENV PYTHONPATH=/opt/closureimpact/src \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     HOME=/tmp \
-    MPLCONFIGDIR=/tmp/matplotlib
+    MPLCONFIGDIR=/tmp/matplotlib \
+    OPENBLAS_NUM_THREADS=1 \
+    OMP_NUM_THREADS=1
 
 COPY pyproject.toml uv.lock README.md LICENSE ./
 COPY src ./src

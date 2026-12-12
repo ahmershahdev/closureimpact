@@ -120,6 +120,7 @@ def main() -> None:
         table.to_csv(index=False),
         file_name="closureimpact-results.csv",
         mime="text/csv",
+        on_click="ignore",
     )
     st.markdown(
         f"[Analysis plan]({REPO}/blob/main/docs/analysis-plan.md) · "

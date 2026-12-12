@@ -60,6 +60,20 @@ def _section(title: str, results: pd.DataFrame, name: str, assets: Path) -> str:
     )
 
 
+def _enable_search_as_you_type(path: Path) -> None:
+    script = path.read_text(encoding="utf-8")
+    event = 'search_input.addEventListener("keyup", doSearch);'
+    initial_query = "var term = getSearchTermFromLocation();"
+    if event not in script or initial_query not in script:
+        raise RuntimeError("Review the MkDocs search integration after upgrading MkDocs.")
+    script = script.replace(event, 'search_input.addEventListener("input", doSearch);')
+    script = script.replace(
+        initial_query,
+        "var term = getSearchTermFromLocation() || (search_input && search_input.value);",
+    )
+    path.write_text(script, encoding="utf-8")
+
+
 def build_report(repo: Path, output: Path, input_csv: Path | None = None) -> Path:
     output = output.resolve()
     output.mkdir(parents=True, exist_ok=True)
@@ -105,6 +119,7 @@ def build_report(repo: Path, output: Path, input_csv: Path | None = None) -> Pat
             site_dir=str(output / "report"),
         )
         build(config)
+    _enable_search_as_you_type(output / "report" / "search" / "main.js")
     return output / "report" / "index.html"
 
 

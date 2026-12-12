@@ -16,3 +16,4 @@ def test_explorer_displays_synthetic_and_published_results() -> None:
     assert not app.exception
     assert app.metric[0].value == "+39.4%"
     assert "Unavailable checks" in "".join(str(item.value) for item in app.markdown)
+    assert app.get("download_button")[0].proto.ignore_rerun

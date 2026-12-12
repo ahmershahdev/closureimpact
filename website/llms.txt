@@ -21,3 +21,11 @@ ClosureImpact uses event studies, difference-in-differences, and synthetic contr
 Maintained by [Syed Ahmer Shah](https://ahmershah.dev/). Contact [support@ahmershah.dev](mailto:support@ahmershah.dev) for project support.
 
 Copyright © 2026 Syed Ahmer Shah. [MIT License](https://github.com/ahmershahdev/closureimpact/blob/main/LICENSE).
+
+
+## Local verification
+
+- [Container preview and test instructions](https://closureimpact.ahmershah.dev/report/verification/): Docker setup, isolated browser workflows, and dependency checks.
+- [Architecture and screenshots](https://github.com/ahmershahdev/closureimpact#architecture): Runtime components and file-based data relationships.
+- [Contribution guide](https://github.com/ahmershahdev/closureimpact/blob/main/CONTRIBUTING.md): Development and verification workflow.
+- [Security policy](https://github.com/ahmershahdev/closureimpact/blob/main/SECURITY.md): Upload safeguards and private vulnerability reporting.
