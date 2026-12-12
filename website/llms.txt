@@ -15,6 +15,7 @@ ClosureImpact uses event studies, difference-in-differences, and synthetic contr
 ## Software
 
 - [Source repository](https://github.com/ahmershahdev/closureimpact): Local reproduction and contribution instructions.
+- [Project wiki](https://github.com/ahmershahdev/closureimpact/wiki): Quick start, architecture, testing, and screenshots.
 
 ## Maintainer
 

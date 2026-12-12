@@ -54,6 +54,7 @@ def test_portfolio_contains_public_metadata_and_media(tmp_path: Path) -> None:
     assert "mailto:support@ahmershah.dev" in full
     assert "# Verification guide" in full
     assert DOMAIN + "report/verification/" in full
+    assert "https://github.com/ahmershahdev/closureimpact/wiki" in full
     assert full == (tmp_path / "llms-ful.txt").read_text(encoding="utf-8")
     for name in ("logo.png", "favicon.png", "social.png", "explorer.png", "psx-case.png"):
         assert (tmp_path / "assets" / name).read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
