@@ -8,6 +8,7 @@ strict: true
 theme:
   name: mkdocs
   custom_dir: website/report-theme
+  highlightjs: false
 
 nav:
   - Results: index.md

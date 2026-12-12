@@ -1,0 +1,54 @@
+name: closureimpact
+
+services:
+  gateway:
+    build:
+      context: .
+      target: gateway
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      explorer:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  explorer:
+    build:
+      context: .
+      target: explorer
+    environment:
+      STREAMLIT_SERVER_BASE_URL_PATH: explorer
+      CLOSUREIMPACT_CLAMD_HOST: scanner
+    depends_on:
+      scanner:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - /opt/venv/bin/python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/explorer/_stcore/health', timeout=2).close()"
+      interval: 5s
+      timeout: 3s
+      retries: 24
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    init: true
+
+  scanner:
+    image: clamav/clamav:stable
+    environment:
+      CLAMAV_NO_MILTERD: "true"
+    security_opt:
+      - no-new-privileges:true

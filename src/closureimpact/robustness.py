@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 from math import log1p
 from pathlib import Path
+from typing import BinaryIO
 
 import numpy as np
 import pandas as pd
@@ -96,7 +97,7 @@ def demo_results() -> pd.DataFrame:
     )
 
 
-def psx_results(path: Path) -> pd.DataFrame:
+def psx_results(path: Path | BinaryIO) -> pd.DataFrame:
     volume = load_iqbal_volume(path)
     fitted = EventStudy().fit(volume, PSX_EVENT_DATE)
     placebo = placebo_dates(volume, PSX_EVENT_DATE)
