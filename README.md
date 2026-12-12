@@ -7,7 +7,8 @@
 <p align="center">
   <a href="https://ahmershah.dev/">Maintainer website</a> ·
   <a href="mailto:support@ahmershah.dev">Project support</a> ·
-  <a href="https://github.com/ahmershahdev/closureimpact/wiki">Project wiki</a>
+  <a href="https://github.com/ahmershahdev/closureimpact/wiki">Project wiki</a> ·
+  <a href="LICENSE">MIT License</a>
 </p>
 
 Measures what a market closure does to trading. When an exchange shuts for a day nobody planned for, does the volume
@@ -224,8 +225,8 @@ Price prediction, trading signals, investment advice.
 
 ## Citation
 
-See [CITATION.cff](CITATION.cff) for the recommended software citation.
+See [CITATION.cff](https://github.com/ahmershahdev/closureimpact/blob/main/CITATION.cff) for the recommended software citation.
 
 ## License
 
-MIT.
+ClosureImpact is licensed under the [MIT License](LICENSE).
