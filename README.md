@@ -34,6 +34,16 @@ demonstrated on simulated data and can use authorized local exports.
 | M3 Robustness and uncertainty | 2027-05-31 | Find out how far each result can be trusted. |
 | M4 Report, app and v1.0.0 | 2027-06-30 | Something a reader can question. |
 
+## Run the local explorer
+
+```sh
+uv run --locked --extra app streamlit run app.py
+```
+
+Choose a simulated closure or the published PSX case. Upload an authorized `date,volume` CSV
+to recompute the PSX result locally.
+
+
 ## Build the research report
 
 ```sh

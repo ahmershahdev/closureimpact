@@ -41,7 +41,7 @@ Target: 2027-05-31. Find out how far each result can be trusted.
 Target: 2027-06-30. Something a reader can question.
 
 - [x] Reproducible report: one command from data to figures
-- [ ] Streamlit app: choose a closure, see the estimate, the comparison group and the checks
+- [x] Streamlit app: choose a closure, see the estimate, the comparison group and the checks
 - [ ] Limitations section written for a reader without statistics training
 - [ ] Documentation, screenshots, walkthrough video, portfolio page
 - [ ] Tagged release v1.0.0 with a citation file
