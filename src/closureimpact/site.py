@@ -16,6 +16,10 @@ PUBLIC_DOCS = (
     "results/psx-iqbal-day-2022.md",
     "limitations.md",
     "data.md",
+    "market-panel.md",
+    "multi-event-study.md",
+    "case-studies.md",
+    "benchmark.md",
 )
 
 

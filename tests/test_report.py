@@ -19,3 +19,11 @@ def test_report_builds_from_simulated_data(tmp_path: Path) -> None:
 
     limits = path.parent / "limitations" / "index.html"
     assert "A wide range leaves the direction uncertain" in limits.read_text(encoding="utf-8")
+
+    cases = path.parent / "case-studies" / "index.html"
+    assert "Download the benchmark preview" in cases.read_text(encoding="utf-8")
+    truth = pd.read_csv(path.parent / "benchmark" / "truth.csv")
+    assert truth["seed"].nunique() == 2
+    assert "Synthetic case" in (
+        path.parent / "benchmark" / "cases" / "donor-shock" / "index.html"
+    ).read_text(encoding="utf-8")
