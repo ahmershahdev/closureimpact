@@ -29,8 +29,8 @@ and download and upload removal. The malware fixture is the inert EICAR test sig
 
 The script checks the content-security policy, origin-protected uploads, compression,
 cache headers, and search metadata. An upload without the expected XSRF token must be
-rejected. The rate-limit test sends a fixed burst of 180 requests to loopback, checks for
-200 and 429 responses, and verifies that the service responds afterward.
+rejected. The rate-limit test sends a fixed burst of 180 requests to the explorer’s health
+endpoint on loopback, checks for 200 and 429 responses, and verifies service recovery.
 
 The homepage and report use fresh per-response CSP nonces. The explorer allows its local
 scripts and the pinned Streamlit startup script by SHA-256 hash. It permits inline styles
@@ -47,9 +47,9 @@ uvx --from pip-audit==2.10.1 pip-audit --disable-pip --no-deps -r build/dependen
 ## Verification record
 
 On 12 December 2026, all three browser sessions completed their workflows with distinct
-results from the uploaded synthetic data. The local gateway accepted 83 of 180 requests
-and returned 429 for the remaining 97. The accepted requests had a 125.9 ms p95 latency,
-and the explorer health check succeeded afterward. This measurement covers the local preview.
+results from the uploaded synthetic data. A burst of 180 requests to the explorer’s health
+endpoint returned 149 successful responses and 31 throttled responses. The accepted
+requests had a 370.9 ms p95 latency, and the service responded after the burst.
 
 The Python suite passed 95 tests with 92.05% coverage. The dependency audit reported no
 known advisories across 87 locked Python distributions.

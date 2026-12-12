@@ -26,6 +26,7 @@ EFFECTS = {
     "Simulated rebound": {EVENT: "+28.5%", DID: "+21.7%", SYNTHETIC: "+21.7%"},
     "Simulated donor shock": {EVENT: "+28.5%", DID: "+2.2%", SYNTHETIC: "+7.2%"},
 }
+UPLOADED_EFFECTS = ("-28.1%", "-1.2%", "+25.7%")
 EICAR = (
     "WDVPIVAlQEFQWzRcUFpYNTQoUF4pN0NDKTd9JEVJQ0FSLVNUQU5EQVJELUFOVElWSVJVUy1URVNULUZJTEUhJEgrSCo="
 )
@@ -46,7 +47,8 @@ def fixture(shift: int) -> bytes:
 
 
 async def get_page(page: Page, path: str) -> None:
-    response = await page.goto(path, wait_until="domcontentloaded")
+    wait_until = "commit" if path == "/explorer/" else "domcontentloaded"
+    response = await page.goto(path, wait_until=wait_until)
     assert response and response.ok, path
 
 
@@ -152,18 +154,23 @@ async def upload(page: Page, name: str, data: bytes) -> None:
     )
 
 
-async def download(page: Page, case: str) -> None:
+async def download(page: Page, case: str, expected_effect: str | None = None) -> None:
+    await expect(page.get_by_role("img", name="Running...")).not_to_be_visible()
     async with page.expect_download() as event:
         await page.get_by_role("button", name="Download case results").click()
     file = await (await event.value).path()
     assert file is not None
     records = list(csv.DictReader(file.read_text(encoding="utf-8").splitlines()))
     assert {row["case"] for row in records} == {case}, "The download must match the selected case."
+    if expected_effect is not None:
+        assert f"{float(records[0]['effect_percent']):+.1f}%" == expected_effect
 
 
 async def explorer(page: Page, user: int, output: Path, upload_request: list[str]) -> str:
     await get_page(page, "/explorer/")
-    await expect(page.get_by_role("heading", level=1)).to_contain_text("What happens when")
+    await expect(page.get_by_role("heading", level=1)).to_contain_text(
+        "What happens when", timeout=120000
+    )
     metric = page.get_by_test_id("stMetricValue").first
     await expect(metric).to_have_text(re.compile(r"^[+-][0-9.]+%$"))
     for case in (
@@ -209,8 +216,10 @@ async def explorer(page: Page, user: int, output: Path, upload_request: list[str
     request = await captured.value
     upload_request[:] = [request.method, request.url]
     await expect(page.get_by_text("Showing the estimate recomputed", exact=False)).to_be_visible()
+    expected_effect = UPLOADED_EFFECTS[user]
+    await expect(metric).to_have_text(expected_effect)
     result = await metric.inner_text()
-    await download(page, PSX)
+    await download(page, PSX, expected_effect)
     if user == 1:
         await assert_responsive(page)
         await page.screenshot(path=output / "mobile.png", full_page=False, animations="disabled")
@@ -317,9 +326,11 @@ def gateway_checks(base: str, uploads: list[str]) -> None:
 
 
 def burst(base: str) -> None:
+    health = base + "explorer/_stcore/health"
+
     def fetch(_: int) -> tuple[int, float]:
         start = time.perf_counter()
-        status = request(base + "assets/site.css")[0]
+        status = request(health)[0]
         return status, time.perf_counter() - start
 
     with ThreadPoolExecutor(max_workers=12) as pool:
@@ -329,7 +340,7 @@ def burst(base: str) -> None:
     times = sorted(duration for code, duration in results if code == 200)
     p95 = 1000 * times[int(len(times) * 0.95)]
     time.sleep(1)
-    assert request(base + "explorer/_stcore/health")[0] == 200
+    assert request(health)[0] == 200
     print(f"180-request burst: {dict(statuses)}. Accepted p95: {p95:.1f} ms.")
 
 
