@@ -70,3 +70,18 @@ first two thirds of the baseline after centering by the training means. Estimate
 typical gap, residual scale and fit error from the held-out baseline sessions. The
 interval conditions on the fitted weights and assumes stable, independent gap errors.
 Large held-out errors or exposure of the donors to the closure weaken the comparison.
+
+## 2026-12-12 · Robustness and uncertainty
+
+Use prior same-weekday dates as placebos. Use only dates whose entire fitting and
+assessment windows precede the real pre-event window and avoid other registered
+closures. Use verified open markets as placebo exchanges on the treatment date.
+The rank probability uses the number of placebo contrasts at least as large in absolute
+value as the observed contrast, with one added to both counts. Sparse or overlapping
+placebos offer limited evidence. Refit comparison models after dropping each donor in turn.
+
+Assess a binary unmeasured confounder with an absolute difference in prevalence between
+the compared windows or a difference of differences in prevalence for matched designs.
+The prevalence contrast times its possible log-volume effect bounds the absolute bias
+under an additive log-scale model. Widen each end of the interval by that bound and report
+the smallest magnitude of bias that would bring the original interval to zero.
