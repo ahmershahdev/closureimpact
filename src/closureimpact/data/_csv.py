@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import BinaryIO
 
 import numpy as np
 import pandas as pd
@@ -12,7 +13,7 @@ class CSVVolumeLoader:
     exchange: Exchange
     currency: str
 
-    def load(self, path: Path) -> pd.Series[float]:
+    def load(self, path: Path | BinaryIO) -> pd.Series[float]:
         table = pd.read_csv(path, dtype=str)
         if list(table.columns) != ["date", "volume"] or table.empty:
             raise ValueError("Supply nonempty CSV with date,volume columns")

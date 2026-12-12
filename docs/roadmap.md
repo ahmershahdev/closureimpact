@@ -45,3 +45,10 @@ Target: 2027-06-30. Something a reader can question.
 - [x] Limitations section written for a reader without statistics training
 - [x] Documentation, screenshots, walkthrough video, portfolio page
 - [x] Tagged release v1.0.0 with a citation file
+
+## M5 Multi-market evidence and replication
+
+- [x] Validate authorized local panels and source closure notices for four exchanges
+- [ ] Compare planned and surprise episodes with longer windows and spillover checks
+- [ ] Build reproducible case studies and a known-effect synthetic benchmark
+- [ ] Run and publish a multi-year empirical comparison when authorized volume is available

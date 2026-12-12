@@ -42,6 +42,12 @@ demonstrated on simulated data and can use authorized local exports.
 | M3 Robustness and uncertainty | 2027-05-31 | Find out how far each result can be trusted. |
 | M4 Report, app and v1.0.0 | 2027-06-30 | Something a reader can question. |
 
+## Multi-market research
+
+The panel workflow accepts authorized local data and reviewed calendars for PSX, Saudi Exchange,
+DFM and QSE. The published register contains selected notices from 2022–2026.
+[Prepare a market panel](docs/market-panel.md)
+
 ## Build and preview the portfolio
 
 ```sh

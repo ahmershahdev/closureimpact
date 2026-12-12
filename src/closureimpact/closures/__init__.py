@@ -10,6 +10,7 @@ from urllib.parse import urlparse
 class Exchange(StrEnum):
     DFM = "DFM"
     PSX = "PSX"
+    QSE = "QSE"
     TADAWUL = "TADAWUL"
 
 

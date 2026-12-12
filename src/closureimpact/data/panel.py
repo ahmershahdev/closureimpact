@@ -33,7 +33,7 @@ def _scheduled_sessions(exchange: Exchange, dates: pd.DatetimeIndex) -> NDArray[
     weekdays = dates.day_of_week
     friday_saturday = (weekdays != 4) & (weekdays != 5)
     saturday_sunday = weekdays < 5
-    if exchange == Exchange.TADAWUL:
+    if exchange in (Exchange.TADAWUL, Exchange.QSE):
         return np.asarray(friday_saturday, dtype=np.bool_)
     if exchange == Exchange.DFM:
         return np.where(dates < _DFM_WEEKEND_CHANGE, friday_saturday, saturday_sunday)

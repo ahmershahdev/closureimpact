@@ -8,7 +8,7 @@ from closureimpact.closures.notice import NoticeBand, notice_band, summarize_not
 
 
 def test_notice_splits_are_based_on_calendar_days_and_keep_kind() -> None:
-    planned, surprise = load_register(Exchange.PSX)
+    planned, surprise, *_ = load_register(Exchange.PSX)
     same_day = replace(surprise, announced_on=surprise.date)
     two_days = replace(surprise, announced_on=surprise.date - timedelta(days=2))
     three_days = replace(planned, announced_on=planned.date - timedelta(days=3))
