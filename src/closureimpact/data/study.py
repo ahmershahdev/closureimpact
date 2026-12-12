@@ -12,6 +12,7 @@ from urllib.parse import urlparse
 
 import pandas as pd
 
+from closureimpact._paths import data_file
 from closureimpact.closures import Closure, Exchange, load_register, read_closures
 from closureimpact.data import loader_for
 from closureimpact.data.panel import MarketPanel
@@ -48,19 +49,9 @@ def _calendar(raw: bytes, dates: pd.DatetimeIndex) -> pd.Series[bool]:
     return pd.Series(rows["is_open"].eq("1").to_numpy(), index=dates)
 
 
-def _local_file(root: Path, name: str, extension: str) -> Path:
-    relative = Path(name)
-    if relative.anchor or ".." in relative.parts or relative.suffix.lower() != extension:
-        raise ValueError(f"Use a relative {extension} file inside the study directory")
-    resolved = (root / relative).resolve(strict=True)
-    if not resolved.is_relative_to(root) or not resolved.is_file():
-        raise ValueError("Study files must stay inside the study directory")
-    return resolved
-
-
 def load_study(path: Path) -> StudyPanel:
     root = path.parent.resolve(strict=True)
-    with _local_file(root, path.name, ".toml").open("rb") as stream:
+    with data_file(root, path.name, ".toml").open("rb") as stream:
         manifest = tomllib.load(stream)
     start, end = manifest.get("start"), manifest.get("end")
     if type(start) is not date or type(end) is not date or start > end:
@@ -79,7 +70,7 @@ def load_study(path: Path) -> StudyPanel:
         if start <= event.date <= end
     }
     if "closures" in manifest:
-        raw = _local_file(root, _text(manifest, "closures"), ".csv").read_bytes()
+        raw = data_file(root, _text(manifest, "closures"), ".csv").read_bytes()
         for event in read_closures(raw.decode("utf-8-sig").splitlines()):
             if event.exchange not in entries or not start <= event.date <= end:
                 raise ValueError(
@@ -100,8 +91,8 @@ def load_study(path: Path) -> StudyPanel:
         segment = _text(settings, "segment")
         if settings.get("unit") != "shares":
             raise ValueError(f"{market} must use daily shares for one cash equities market segment")
-        calendar_raw = _local_file(root, _text(settings, "calendar"), ".csv").read_bytes()
-        volume_raw = _local_file(root, _text(settings, "volume"), ".csv").read_bytes()
+        calendar_raw = data_file(root, _text(settings, "calendar"), ".csv").read_bytes()
+        volume_raw = data_file(root, _text(settings, "volume"), ".csv").read_bytes()
         calendar = _calendar(calendar_raw, dates)
         observations = loader_for(Exchange(market)).load(BytesIO(volume_raw)).reindex(dates)
         closed_dates = [pd.Timestamp(day) for exchange, day in published if exchange == market]

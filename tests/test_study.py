@@ -73,3 +73,8 @@ def test_empty_study_has_schema() -> None:
     assert output.episodes.empty
     assert output.comparisons.empty
     assert "holm_p_value" in output.spillovers
+
+
+def test_output_requires_a_named_directory(tmp_path: Path) -> None:
+    with pytest.raises(ValueError, match="named output directory"):
+        write_study(_study(), tmp_path / "..")

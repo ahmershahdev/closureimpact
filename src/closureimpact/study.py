@@ -11,6 +11,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from closureimpact._paths import data_file, output_directory
 from closureimpact.checks.multiple import holm_adjust
 from closureimpact.checks.placebos import leave_one_donor_out
 from closureimpact.checks.results import ResultInput, results_table
@@ -302,7 +303,7 @@ def analyze(study: StudyPanel) -> StudyResults:
 
 def write_study(study: StudyPanel, output: Path) -> StudyResults:
     results = analyze(study)
-    output.mkdir(parents=True, exist_ok=True)
+    output = output_directory(output)
     for name, table in (
         ("episodes", results.episodes),
         ("comparisons", results.comparisons),
@@ -310,8 +311,8 @@ def write_study(study: StudyPanel, output: Path) -> StudyResults:
         ("notice-groups", results.notice_groups),
         ("unavailable", results.unavailable),
     ):
-        table.to_csv(output / f"{name}.csv", index=False)
-    (output / "provenance.json").write_text(
+        table.to_csv(data_file(output, f"{name}.csv", ".csv", exists=False), index=False)
+    data_file(output, "provenance.json", ".json", exists=False).write_text(
         json.dumps(study.provenance, indent=2) + "\n", encoding="utf-8"
     )
     return results
