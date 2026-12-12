@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ 'assets/favicon.png' | url }}">
+  <style>
+    html { scrollbar-width: thin; scrollbar-color: #527fb9 #e7eff8; }
+    ::selection { background: #a8caff; color: #071425; }
+    h1, h2 { user-select: none; -webkit-user-select: none; }
+    .dropdown-menu { border-color: #7498c1; }
+    .dropdown-menu .dropdown-item:is(:hover, :focus-visible) { background: #dceaff; color: #112b4f; }
+  </style>
+  {% if page %}
+  <meta name="description" content="{{ page.meta.description | default('ClosureImpact research results, methods and limitations.', true) | e }}">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{{ page.title | e }} | ClosureImpact">
+  <meta property="og:description" content="{{ page.meta.description | default('ClosureImpact research results, methods and limitations.', true) | e }}">
+  <meta property="og:url" content="{{ page.canonical_url | e }}">
+  <meta property="og:image" content="https://closureimpact.ahmershah.dev/assets/social.png">
+  <meta property="og:image:alt" content="ClosureImpact market research">
+  <meta name="twitter:card" content="summary_large_image">
+  {% endif %}
+{% endblock %}

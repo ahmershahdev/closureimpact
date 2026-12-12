@@ -5,6 +5,10 @@ docs_dir: docs
 site_dir: build/site/report
 strict: true
 
+theme:
+  name: mkdocs
+  custom_dir: website/report-theme
+
 nav:
   - Results: index.md
   - Analysis plan: analysis-plan.md

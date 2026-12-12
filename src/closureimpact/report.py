@@ -65,6 +65,9 @@ def build_report(repo: Path, output: Path, input_csv: Path | None = None) -> Pat
     with TemporaryDirectory(prefix="closureimpact-report-") as temporary:
         source = Path(temporary) / "docs"
         shutil.copytree(repo / "docs", source)
+        icon = repo / "app_assets" / "favicon.png"
+        (source / "assets").mkdir(exist_ok=True)
+        shutil.copyfile(icon, source / "assets" / "favicon.png")
         report = (
             "# Market closures and trading volume\n\n"
             "How much trading moves into nearby sessions after a market unexpectedly closes?\n\n"

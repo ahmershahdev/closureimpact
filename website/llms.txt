@@ -1,0 +1,17 @@
+# ClosureImpact
+
+> Open-source research software for studying shifts in trading volume around market closures.
+
+ClosureImpact uses event studies, difference-in-differences, and synthetic controls. It checks methods on known simulated effects and reports real-data limitations. It was built as a European Summer of Code portfolio project.
+
+## Research
+
+- [Research report](https://closureimpact.ahmershah.dev/report/): Reproducible figures and tables.
+- [Analysis plan](https://closureimpact.ahmershah.dev/report/analysis-plan/): Estimands, assumptions, and testing families.
+- [PSX case study](https://closureimpact.ahmershah.dev/report/results/psx-iqbal-day-2022/): Iqbal Day result, interval, and sources.
+- [Limitations](https://closureimpact.ahmershah.dev/report/limitations/): Plain-language interpretation and coverage gaps.
+- [Full documentation](https://closureimpact.ahmershah.dev/llms-full.txt): Public project and report documentation in one text file.
+
+## Software
+
+- [Source repository](https://github.com/ahmershahdev/closureimpact): Local reproduction and contribution instructions.
