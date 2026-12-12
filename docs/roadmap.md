@@ -65,4 +65,4 @@ The study depends on authorized historical trading volumes and permission to pub
 - [x] Publish maintainer details and verify website sharing metadata
 - [x] Harden uploads and local container serving
 - [x] Exercise the site in isolated browser sessions and publish testing and architecture documentation
-- [ ] Publish the repository wiki with screenshots
+- [x] Publish the repository wiki with screenshots

@@ -56,7 +56,7 @@ demonstrated on simulated data and can use authorized local exports.
 | M4 Report, app and v1.0.0 | 2027-06-30 | Something a reader can question. |
 | M5 Multi-market evidence and replication | Complete | Four-market software and synthetic benchmark ready for testing. |
 | M6 Empirical multi-market study | Pending data access | Run and publish the authorized comparison. |
-| M7 Testing and release hardening | Local verification | Container preview, browser coverage, and upload security. |
+| M7 Testing and release hardening | Complete | Container preview, browser coverage, and upload security. |
 
 ## Multi-market research
 
