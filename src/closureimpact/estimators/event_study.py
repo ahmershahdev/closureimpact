@@ -21,6 +21,12 @@ class WindowEstimate:
     standard_error: float
     degrees_of_freedom: float
 
+    def p_value(self) -> float:
+        if self.standard_error == 0:
+            return float(abs(self.log_effect) <= 1e-12)
+        statistic = abs(self.log_effect) / self.standard_error
+        return float(2 * t.sf(statistic, self.degrees_of_freedom))
+
     def interval(self, level: float = 0.95) -> tuple[float, float]:
         if not np.isfinite(level) or level <= 0.0 or level >= 1.0:
             raise ValueError("Interval level must be between zero and one")
@@ -57,6 +63,10 @@ class WindowEstimator(BaseEstimator):  # type: ignore[misc]
     def interval(self, window: Window = "after", level: float = 0.95) -> tuple[float, float]:
         self.check_is_fitted()
         return self._estimates[window].interval(level)
+
+    def p_value(self, window: Window = "after") -> float:
+        self.check_is_fitted()
+        return self._estimates[window].p_value()
 
     def diagnostics(self) -> dict[str, float]:
         self.check_is_fitted()

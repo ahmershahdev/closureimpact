@@ -31,7 +31,7 @@ Target: 2027-05-31. Find out how far each result can be trusted.
 
 - [x] Placebo dates and placebo exchanges
 - [x] Sensitivity to an unmeasured confounder
-- [ ] Correction for testing many closures at once
+- [x] Correction for testing many closures at once
 - [ ] Probabilistic volume model with skpro and a calibration check
 - [ ] Where does the volume go: before, after, another market, or lost?
 - [ ] A results table that marks estimates failing a check

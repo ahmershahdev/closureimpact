@@ -85,3 +85,8 @@ the compared windows or a difference of differences in prevalence for matched de
 The prevalence contrast times its possible log-volume effect bounds the absolute bias
 under an additive log-scale model. Widen each end of the interval by that bound and report
 the smallest magnitude of bias that would bring the original interval to zero.
+
+Define the family of post-closure tests before inspecting, sorting or hiding rows.
+Apply Holm correction to the whole family at the stated alpha level. The two-sided
+model-based p-values use the sampling assumptions of the corresponding intervals.
+Placebo probabilities and diagnostic tests each retain their own interpretations.

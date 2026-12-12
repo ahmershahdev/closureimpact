@@ -22,6 +22,7 @@ def test_uncertainty_includes_day_to_day_noise() -> None:
     fitted = EventStudy().fit(case.volume, case.closure_date)
     lower, upper = fitted.interval()
     assert lower < case.post_log_effect < upper
+    assert 0.0 <= fitted.p_value() <= 1.0
     assert fitted.interval(level=0.80)[0] > lower
     assert fitted.diagnostics()["baseline_sessions"] == 20
     assert np.isfinite(fitted.diagnostics()["lag_one_residual_correlation"])
