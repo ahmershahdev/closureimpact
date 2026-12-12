@@ -48,7 +48,14 @@ Target: 2027-06-30. Something a reader can question.
 
 ## M5 Multi-market evidence and replication
 
+The four-market workflow, diagnostics, and reproducible benchmark are ready for testing.
+
 - [x] Validate authorized local panels and source closure notices for four exchanges
 - [x] Compare planned and surprise episodes with longer windows and spillover checks
 - [x] Build reproducible case studies and a known-effect synthetic benchmark
-- [ ] Run and publish a multi-year empirical comparison when authorized volume is available
+
+## M6 Empirical multi-market study
+
+The study depends on authorized historical trading volumes and permission to publish aggregate results.
+
+- [ ] Run and publish the multi-year empirical comparison. [Tracking issue](https://github.com/ahmershahdev/closureimpact/issues/28)
