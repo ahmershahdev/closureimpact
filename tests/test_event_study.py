@@ -25,8 +25,9 @@ def test_uncertainty_includes_day_to_day_noise() -> None:
     assert fitted.interval(level=0.80)[0] > lower
     assert fitted.diagnostics()["baseline_sessions"] == 20
     assert np.isfinite(fitted.diagnostics()["lag_one_residual_correlation"])
-    with pytest.raises(ValueError, match="level"):
-        fitted.interval(level=1)
+    for invalid in (0.0, 1.0, float("nan")):
+        with pytest.raises(ValueError, match="level"):
+            fitted.interval(level=invalid)
 
 
 def test_rejects_missing_volume_and_short_history() -> None:

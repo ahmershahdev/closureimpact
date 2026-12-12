@@ -22,7 +22,7 @@ class WindowEstimate:
     degrees_of_freedom: float
 
     def interval(self, level: float = 0.95) -> tuple[float, float]:
-        if not 0 < level < 1:
+        if not np.isfinite(level) or level <= 0.0 or level >= 1.0:
             raise ValueError("Interval level must be between zero and one")
         margin = float(t.ppf((1 + level) / 2, self.degrees_of_freedom)) * self.standard_error
         return self.log_effect - margin, self.log_effect + margin
