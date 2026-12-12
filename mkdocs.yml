@@ -1,4 +1,5 @@
 site_name: ClosureImpact Research Report
+site_description: Research on trading volume around exchange closures, with a published PSX example and reproducible simulations.
 site_url: https://closureimpact.ahmershah.dev/report/
 repo_url: https://github.com/ahmershahdev/closureimpact
 edit_uri: edit/main/docs/

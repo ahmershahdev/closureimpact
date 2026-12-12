@@ -1,19 +1,21 @@
 {% extends "base.html" %}
 
+{% block htmltitle %}
+  {% if page and page.is_homepage %}<title>Market Closures and Trading Volume | ClosureImpact</title>
+  {% else %}{{ super() }}{% endif %}
+{% endblock %}
+
 {% block extrahead %}
   {{ super() }}
   <link rel="icon" type="image/png" sizes="32x32" href="{{ 'assets/favicon.png' | url }}">
-  <style>
-    html { scrollbar-width: thin; scrollbar-color: #527fb9 #e7eff8; }
-    ::selection { background: #a8caff; color: #071425; }
-    h1, h2 { user-select: none; -webkit-user-select: none; }
-    .dropdown-menu { border-color: #7498c1; }
-    .dropdown-menu .dropdown-item:is(:hover, :focus-visible) { background: #dceaff; color: #112b4f; }
-  </style>
+  <link rel="stylesheet" href="{{ 'css/research.css' | url }}">
   {% if page %}
+  {% set report_title = 'Market closures and trading volume' if page.is_homepage else page.title %}
+  {% if not page.is_homepage %}
   <meta name="description" content="{{ page.meta.description | default('ClosureImpact research results, methods and limitations.', true) | e }}">
+  {% endif %}
   <meta property="og:type" content="article">
-  <meta property="og:title" content="{{ page.title | e }} | ClosureImpact">
+  <meta property="og:title" content="{{ report_title | e }} | ClosureImpact">
   <meta property="og:description" content="{{ page.meta.description | default('ClosureImpact research results, methods and limitations.', true) | e }}">
   <meta property="og:url" content="{{ page.canonical_url | e }}">
   <meta property="og:image" content="https://closureimpact.ahmershah.dev/assets/social.png">
@@ -24,11 +26,19 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{ page.title | e }} | ClosureImpact">
+  <meta name="twitter:title" content="{{ report_title | e }} | ClosureImpact">
   <meta name="twitter:description" content="{{ page.meta.description | default('ClosureImpact research results, methods and limitations.', true) | e }}">
   <meta name="twitter:image" content="https://closureimpact.ahmershah.dev/assets/social.png">
   <meta name="twitter:image:alt" content="ClosureImpact market research">
   {% endif %}
+{% endblock %}
+
+{% block site_name %}
+  <a class="report-skip" href="#report-content">Skip to report</a>
+  <a class="navbar-brand report-brand" href="{{ nav.homepage.url | url }}">
+    <img src="{{ 'assets/logo.png' | url }}" width="36" height="36" alt="">
+    <span>ClosureImpact<small>Research report</small></span>
+  </a>
 {% endblock %}
 
 {% block search_button %}
@@ -41,8 +51,69 @@
   {% endif %}
 {% endblock %}
 
+{% block next_prev %}{% endblock %}
+
+{% block repo %}
+  <li class="nav-item"><a class="nav-link" href="{{ config.repo_url }}">Source</a></li>
+{% endblock %}
+
+{% block content %}
+  {% if page and page.is_homepage %}
+    <main id="report-content" class="report-overview" tabindex="-1">
+      <section class="report-hero" aria-labelledby="report-title">
+        <div class="report-lead">
+          <h1 id="report-title">Market closures and trading volume</h1>
+          <p>When a market closes unexpectedly, how much trading moves into the sessions around it?</p>
+          <div class="report-actions">
+            <a class="report-primary" rel="next" href="{{ 'analysis-plan/' | url }}">Read the analysis plan</a>
+            <a href="#simulated-estimates">Explore the simulations</a>
+          </div>
+        </div>
+        <section class="report-evidence" aria-labelledby="evidence-title">
+          <h2 id="evidence-title">PSX Iqbal Day 2022</h2>
+          <p class="report-estimate">+39.4%</p>
+          <p>Estimated volume above forecast over the first three open sessions.</p>
+          <div class="report-interval" aria-hidden="true"><span></span><i></i><b></b></div>
+          <p class="report-range"><span>−13.9%</span><span>+125.8%</span></p>
+          <p class="report-caution">95% prediction interval. The direction is uncertain.</p>
+          <a href="{{ 'results/psx-iqbal-day-2022/' | url }}">Read the published case study →</a>
+        </section>
+      </section>
+      <div class="report-home-grid">
+        <article class="report-paper">{{ page.content }}</article>
+        <aside class="report-reading" aria-label="Continue reading">
+          <h2>Follow the evidence</h2>
+          <a href="{{ 'robustness/' | url }}"><strong>Robustness checks</strong><span>See which assumptions the estimates survived.</span></a>
+          <a href="{{ 'benchmark/' | url }}"><strong>Synthetic benchmark</strong><span>Compare estimates against known effects.</span></a>
+          <a href="{{ 'limitations/' | url }}"><strong>Limitations</strong><span>Understand what the observations can establish.</span></a>
+        </aside>
+      </div>
+    </main>
+  {% elif page %}
+    <aside class="col-md-3 report-toc" aria-label="On this page">{% include "toc.html" %}</aside>
+    <main id="report-content" class="col-md-9 report-chapter" tabindex="-1">
+      <article class="report-paper">
+        <nav class="report-crumbs" aria-label="Breadcrumb">
+          <a href="{{ nav.homepage.url | url }}">Research report</a><span aria-hidden="true">/</span>
+          <span aria-current="page">{{ page.title }}</span>
+        </nav>
+        {% include "content.html" %}
+        {% if page.previous_page or page.next_page %}
+          <nav class="report-pagination" aria-label="Adjacent chapters">
+            {% if page.previous_page %}<a rel="prev" href="{{ page.previous_page.url | url }}"><span>Previous</span>{{ page.previous_page.title }}</a>{% endif %}
+            {% if page.next_page %}<a rel="next" href="{{ page.next_page.url | url }}"><span>Next</span>{{ page.next_page.title }}</a>{% endif %}
+          </nav>
+        {% endif %}
+        {% if page.edit_url %}<a class="report-edit" href="{{ page.edit_url }}">Edit on GitHub</a>{% endif %}
+      </article>
+    </main>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+
 {% block footer %}
+  <a class="report-back" href="{{ '../' | url }}">← Portfolio overview</a>
   <p>Maintained by <a href="https://ahmershah.dev/" rel="author">Syed Ahmer Shah</a> · <a href="mailto:support@ahmershah.dev">support@ahmershah.dev</a></p>
   <p>&copy; 2026 Syed Ahmer Shah · <a href="https://github.com/ahmershahdev/closureimpact/blob/main/LICENSE">MIT License</a></p>
-  {{ super() }}
 {% endblock %}

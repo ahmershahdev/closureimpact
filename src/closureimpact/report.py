@@ -60,7 +60,8 @@ def _section(title: str, results: pd.DataFrame, name: str, assets: Path) -> str:
     )
 
 
-def _enable_search_as_you_type(path: Path) -> None:
+def _configure_report_scripts(report: Path) -> None:
+    path = report / "search" / "main.js"
     script = path.read_text(encoding="utf-8")
     event = 'search_input.addEventListener("keyup", doSearch);'
     initial_query = "var term = getSearchTermFromLocation();"
@@ -73,6 +74,13 @@ def _enable_search_as_you_type(path: Path) -> None:
     )
     path.write_text(script, encoding="utf-8")
 
+    path = report / "js" / "base.js"
+    script = path.read_text(encoding="utf-8")
+    shortcut_target = ".navbar a[rel="
+    if script.count(shortcut_target) != 2:
+        raise RuntimeError("Review the MkDocs chapter shortcuts after upgrading MkDocs.")
+    path.write_text(script.replace(shortcut_target, "a[rel="), encoding="utf-8")
+
 
 def build_report(repo: Path, output: Path, input_csv: Path | None = None) -> Path:
     output = output.resolve()
@@ -80,12 +88,10 @@ def build_report(repo: Path, output: Path, input_csv: Path | None = None) -> Pat
     with TemporaryDirectory(prefix="closureimpact-report-") as temporary:
         source = Path(temporary) / "docs"
         shutil.copytree(repo / "docs", source)
-        icon = repo / "app_assets" / "favicon.png"
         (source / "assets").mkdir(exist_ok=True)
-        shutil.copyfile(icon, source / "assets" / "favicon.png")
+        for name in ("favicon.png", "logo.png"):
+            shutil.copyfile(repo / "app_assets" / name, source / "assets" / name)
         report = (
-            "# Market closures and trading volume\n\n"
-            "How much trading moves into nearby sessions after a market unexpectedly closes?\n\n"
             "The simulations use known effects. The donor shock tests whether a comparison "
             "market can distort the estimate. Each plot carries the diagnostic status, "
             "and each CSV includes adjusted probabilities and individual check flags.\n\n"
@@ -119,7 +125,7 @@ def build_report(repo: Path, output: Path, input_csv: Path | None = None) -> Pat
             site_dir=str(output / "report"),
         )
         build(config)
-    _enable_search_as_you_type(output / "report" / "search" / "main.js")
+    _configure_report_scripts(output / "report")
     return output / "report" / "index.html"
 
 
