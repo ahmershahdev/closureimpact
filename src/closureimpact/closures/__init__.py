@@ -8,7 +8,9 @@ from urllib.parse import urlparse
 
 
 class Exchange(StrEnum):
+    DFM = "DFM"
     PSX = "PSX"
+    TADAWUL = "TADAWUL"
 
 
 class ClosureKind(StrEnum):
