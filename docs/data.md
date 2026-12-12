@@ -15,3 +15,12 @@ exports and transcriptions outside the checkout. The repository uses synthetic f
 
 Keep analysis reproducible with source links, session coverage, the exact volume definition and the
 analysis command. A public export link alone does not establish redistribution rights.
+
+## Local loader format
+
+Use `closureimpact.data.loader_for(exchange).load(path)` for PSX, Tadawul or DFM.
+Normalize an authorized export to `date,volume` with local dates in YYYY-MM-DD format and
+one row per date. Volume is the exchange-wide share count for the cash equities market.
+Use the Saudi Exchange Main Market and the DFM securities market. Preserve the export
+provenance and segment alongside the local file. The packaged registers cover selected
+closures, and calendar alignment requires a verified schedule for the study window.
