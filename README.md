@@ -19,7 +19,11 @@ announced only a day or two ahead.
 
 ## Status
 
-Planning. No code yet. The tasks for each milestone are in [docs/roadmap.md](docs/roadmap.md).
+M1 is complete. The event study recovers known effects on simulated data and gives a first
+estimate for the November 2022 Iqbal Day closure in Pakistan. The estimate points to higher
+volume after the closure, with an interval wide enough to include lower volume.
+[PSX estimate and reproduction instructions](docs/results/psx-iqbal-day-2022.md) ·
+[Analysis plan](docs/analysis-plan.md) · [Roadmap](docs/roadmap.md)
 
 | Milestone | Target | Result |
 |---|---|---|

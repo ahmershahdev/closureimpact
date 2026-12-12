@@ -48,3 +48,9 @@ These intervals assume independent, homoskedastic errors with a normal distribut
 Report baseline residual dispersion and first-order autocorrelation. Report both window
 estimates regardless of sign or significance, and apply the estimator to real data only
 after known-effect recovery checks pass on synthetic data.
+
+## 2026-12-12 · Source precision
+
+The Ready Market series uses published market reports. Where a report gives only the market-wide
+share count, the study uses that figure as a proxy. Its precision varies by publisher. The
+event, windows, outcome scale and model follow the original specification.
