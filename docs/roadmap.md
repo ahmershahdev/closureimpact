@@ -21,7 +21,7 @@ Target: 2027-04-30. Use markets that stayed open as the comparison.
 
 - [x] Loaders and closure registers for at least two more exchanges
 - [x] Difference-in-differences with pre-trend checks
-- [ ] Synthetic control built from open exchanges
+- [x] Synthetic control built from open exchanges
 - [ ] Handle different weekends (Friday and Saturday, Saturday and Sunday), currencies and missing days
 - [ ] Planned against surprise closures, split by days of notice
 

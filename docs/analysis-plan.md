@@ -64,3 +64,9 @@ donor log share counts. Estimate the pre-event gap trend on baseline sessions an
 two-sided slope test with a p-value below 0.05. The test has limited power and the design
 assumes the gap would have stayed stable and the closure did not affect donors. Inference
 uses a Student-t interval with baseline and event noise under independent, comparable gaps.
+
+The synthetic control uses nonnegative weights that sum to one. Fit the weights on the
+first two thirds of the baseline after centering by the training means. Estimate the
+typical gap, residual scale and fit error from the held-out baseline sessions. The
+interval conditions on the fitted weights and assumes stable, independent gap errors.
+Large held-out errors or exposure of the donors to the closure weaken the comparison.

@@ -62,11 +62,13 @@ def comparison_sample(
     )
 
 
-def gap_estimates(gap: FloatArray, sample: ComparisonSample) -> dict[Window, WindowEstimate]:
+def gap_estimates(
+    gap: FloatArray, sample: ComparisonSample, *, baseline_start: int = 0
+) -> dict[Window, WindowEstimate]:
     size = sample.baseline_sessions
-    baseline = gap[:size]
-    standard_error = float(baseline.std(ddof=1) * np.sqrt(1 / size + 1 / sample.window))
-    degrees = size - 1
+    baseline = gap[baseline_start:size]
+    standard_error = float(baseline.std(ddof=1) * np.sqrt(1 / len(baseline) + 1 / sample.window))
+    degrees = len(baseline) - 1
     return {
         "before": WindowEstimate(
             float(gap[size : size + sample.window].mean() - baseline.mean()),
