@@ -22,6 +22,10 @@ PSX = "PSX Iqbal Day 2022"
 EVENT = "Event study"
 DID = "Difference-in-differences"
 SYNTHETIC = "Synthetic control"
+EFFECTS = {
+    "Simulated rebound": {EVENT: "+28.5%", DID: "+21.7%", SYNTHETIC: "+21.7%"},
+    "Simulated donor shock": {EVENT: "+28.5%", DID: "+2.2%", SYNTHETIC: "+7.2%"},
+}
 EICAR = (
     "WDVPIVAlQEFQWzRcUFpYNTQoUF4pN0NDKTd9JEVJQ0FSLVNUQU5EQVJELUFOVElWSVJVUy1URVNULUZJTEUhJEgrSCo="
 )
@@ -146,7 +150,7 @@ async def download(page: Page, case: str) -> None:
     file = await (await event.value).path()
     assert file is not None
     records = list(csv.DictReader(file.read_text(encoding="utf-8").splitlines()))
-    assert records and all(row["case"] == case for row in records)
+    assert {row["case"] for row in records} == {case}, "The download must match the selected case."
 
 
 async def explorer(page: Page, user: int, output: Path, upload_request: list[str]) -> str:
@@ -163,7 +167,7 @@ async def explorer(page: Page, user: int, output: Path, upload_request: list[str
         methods = (SYNTHETIC, EVENT, DID) if user == 1 else (DID, SYNTHETIC, EVENT)
         for method in methods:
             await select(page, "Estimator", method)
-            await expect(metric).to_have_text(re.compile(r"^[+-][0-9.]+%$"))
+            await expect(metric).to_have_text(EFFECTS[case][method])
         await download(page, case)
     if user == 0:
         await page.get_by_test_id("stMain").evaluate("(main) => { main.scrollTop = 0; }")
