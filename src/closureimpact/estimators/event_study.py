@@ -107,37 +107,50 @@ class EventStudy(WindowEstimator):
         if len(baseline) != self.baseline_sessions or len(after) != self.window:
             raise ValueError("Insufficient sessions around the closure")
 
-        baseline_dates = _session_index(baseline)
-        weekday_levels = sorted(set(baseline_dates.day_of_week))
-        origin = baseline_dates[0]
-
-        predictors = _weekday_design(baseline_dates, origin, weekday_levels)
-        result = sm.OLS(_log_volume(baseline), predictors).fit()
-        if np.linalg.matrix_rank(predictors) != predictors.shape[1]:
-            raise ValueError("Baseline trend and weekday model is not identified")
-
-        def estimate(observed: pd.Series[float]) -> WindowEstimate:
-            average_design = _weekday_design(_session_index(observed), origin, weekday_levels).mean(
-                axis=0
-            )
-            effect = float(_log_volume(observed).mean() - average_design @ result.params)
-            variance = float(
-                average_design @ result.cov_params() @ average_design + result.scale / len(observed)
-            )
-            return WindowEstimate(effect, float(np.sqrt(variance)), float(result.df_resid))
-
-        self._estimates = {
-            "before": estimate(before),
-            "after": estimate(after),
-        }
+        windows: dict[Window, pd.Series[float]] = {"before": before, "after": after}
+        self._estimates, diagnostics = _forecast_windows(baseline, windows)
         self._diagnostics = {
             "baseline_sessions": len(baseline),
             "window_sessions": self.window,
-            "residual_log_sd": float(np.sqrt(result.scale)),
-            "lag_one_residual_correlation": _lag_one(np.asarray(result.resid, dtype=np.float64)),
+            **diagnostics,
         }
         self._is_fitted = True
         return self
+
+
+def _forecast_windows[Key: str](
+    baseline: pd.Series[float], windows: dict[Key, pd.Series[float]]
+) -> tuple[dict[Key, WindowEstimate], dict[str, float]]:
+    baseline_dates = _session_index(baseline)
+    weekday_levels = sorted(set(baseline_dates.day_of_week))
+    origin = baseline_dates[0]
+    predictors = _weekday_design(baseline_dates, origin, weekday_levels)
+    if np.linalg.matrix_rank(predictors) != predictors.shape[1]:
+        raise ValueError("Baseline trend and weekday model is not identified")
+    result = sm.OLS(_log_volume(baseline), predictors).fit()
+
+    def estimate(observed: pd.Series[float]) -> WindowEstimate:
+        average_design = _weekday_design(_session_index(observed), origin, weekday_levels).mean(
+            axis=0
+        )
+        effect = float(_log_volume(observed).mean() - average_design @ result.params)
+        variance = float(
+            average_design @ result.cov_params() @ average_design + result.scale / len(observed)
+        )
+        return WindowEstimate(effect, float(np.sqrt(variance)), float(result.df_resid))
+
+    diagnostics = {
+        "residual_log_sd": float(np.sqrt(result.scale)),
+        "lag_one_residual_correlation": _lag_one(np.asarray(result.resid, dtype=np.float64)),
+    }
+    return {key: estimate(window) for key, window in windows.items()}, diagnostics
+
+
+def forecast_contrast(baseline: pd.Series[float], observed: pd.Series[float]) -> WindowEstimate:
+    if len(baseline) < 10 or observed.empty or baseline.index[-1] >= observed.index[0]:
+        raise ValueError("Use at least ten baseline sessions before the assessment dates")
+    estimates, _ = _forecast_windows(baseline, {"observed": observed})
+    return estimates["observed"]
 
 
 def _lag_one(residuals: FloatArray) -> float:

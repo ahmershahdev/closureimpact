@@ -46,7 +46,7 @@ demonstrated on simulated data and can use authorized local exports.
 
 The panel workflow accepts authorized local data and reviewed calendars for PSX, Saudi Exchange,
 DFM and QSE. The published register contains selected notices from 2022–2026.
-[Prepare a market panel](docs/market-panel.md)
+[Prepare a market panel](docs/market-panel.md) · [Run the multi-event study](docs/multi-event-study.md)
 
 ## Build and preview the portfolio
 
