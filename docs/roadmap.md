@@ -33,7 +33,7 @@ Target: 2027-05-31. Find out how far each result can be trusted.
 - [x] Sensitivity to an unmeasured confounder
 - [x] Correction for testing many closures at once
 - [x] Probabilistic volume model with skpro and a calibration check
-- [ ] Where does the volume go: before, after, another market, or lost?
+- [x] Where does the volume go: before, after, another market, or lost?
 - [ ] A results table that marks estimates failing a check
 
 ## M4 Report, app and v1.0.0

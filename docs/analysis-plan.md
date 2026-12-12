@@ -96,3 +96,10 @@ Use skpro lognormal distributions with log-scale dispersion from the fitted mode
 Measure empirical 50%, 80% and 95% coverage on later ordinary sessions. The exact
 binomial comparison assumes independent coverage hits. Use the 80% interval as the
 primary calibration diagnostic and flag a binomial p-value below 0.05.
+
+For volume accounting across markets, convert daily traded value to one currency.
+Use an expected value for the closure day and a verified zero for the closed target.
+Sum signed value gaps before and after the closure and on open comparison markets
+within the supplied window. Subtract these from the target's expected closure-day
+value. Interpret the remainder as unrecovered activity within this window and market
+set. Market-level observations cannot trace individual orders or show permanent loss.
