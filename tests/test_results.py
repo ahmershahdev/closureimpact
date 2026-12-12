@@ -44,3 +44,8 @@ def test_real_case_marks_coverage_limits_for_fixture(tmp_path: Path) -> None:
     assert table["unavailable_checks"].tolist() == [
         "placebo dates, placebo exchanges, volume calibration"
     ]
+
+
+def test_result_table_applies_the_prespecified_significance_level() -> None:
+    rows = [ResultInput("case", "Event study", 0.1, (0.0, 0.2), 0.05, {"test": True})]
+    assert results_table(rows)["holm_reject"].tolist() == [True]

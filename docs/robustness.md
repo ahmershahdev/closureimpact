@@ -13,7 +13,7 @@ uv run --locked python -m closureimpact.robustness --psx-csv /path/to/psx-ready.
 ## Read the table
 
 - The effect and 95% interval are percentage differences in geometric mean daily volume.
-- Holm-adjusted p-values cover the full family printed by each run. The default alpha
+- Holm-adjusted p-values cover the full family printed by each run. The prespecified alpha
   is 0.05. For the simulations the family includes every method and case shown.
 - A failed row names the checks it failed. An inconclusive row lists the checks that
   need more observations. The adjusted hypothesis test and the diagnostic status

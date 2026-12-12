@@ -24,9 +24,7 @@ class ResultInput:
             raise ValueError("The interval must contain the estimate")
 
 
-def results_table(estimates: Sequence[ResultInput], alpha: float = 0.05) -> pd.DataFrame:
-    if not isfinite(alpha) or alpha <= 0 or alpha >= 1:
-        raise ValueError("Alpha must lie between zero and one")
+def results_table(estimates: Sequence[ResultInput]) -> pd.DataFrame:
     p_values = {(row.case, row.method): row.p_value for row in estimates}
     if len(p_values) != len(estimates):
         raise ValueError("Use one estimate for each case and method pair")
@@ -51,7 +49,7 @@ def results_table(estimates: Sequence[ResultInput], alpha: float = 0.05) -> pd.D
                 "upper_95_percent": 100 * expm1(upper),
                 "p_value": estimate.p_value,
                 "holm_p_value": corrected,
-                "holm_reject": corrected <= alpha,
+                "holm_reject": corrected <= 0.05,
                 "check_status": status,
                 "failed_checks": ", ".join(failed),
                 "unavailable_checks": ", ".join(unavailable),
