@@ -11,6 +11,7 @@ from matplotlib.figure import Figure
 from mkdocs.commands.build import build
 from mkdocs.config import load_config
 
+from closureimpact.benchmark import SCENARIOS, build_benchmark
 from closureimpact.robustness import demo_results, psx_results
 
 
@@ -83,6 +84,21 @@ def build_report(repo: Path, output: Path, input_csv: Path | None = None) -> Pat
             "[analysis plan](analysis-plan.md) for the real-data sources and study windows.\n"
         )
         (source / "index.md").write_text(report, encoding="utf-8")
+        benchmark = source / "benchmark"
+        build_benchmark(benchmark, replications=2)
+        case_studies = source / "case-studies.md"
+        with case_studies.open("a", encoding="utf-8") as page:
+            page.write("\n## Download the benchmark preview\n\n")
+            page.write("The preview uses two replications per scenario starting at seed 817.\n\n")
+            for scenario in SCENARIOS:
+                label = scenario.name.replace("-", " ").capitalize()
+                page.write(f"- [{label}](benchmark/cases/{scenario.name}.md)\n")
+            page.write(
+                "\n[Observations](benchmark/observations.csv) "
+                "· [Known effects](benchmark/truth.csv) "
+                "· [Predictions](benchmark/predictions.csv) · [Scores](benchmark/scores.csv) "
+                "· [Manifest](benchmark/manifest.json)\n"
+            )
         config = load_config(
             config_file=str(repo / "mkdocs.yml"),
             docs_dir=str(source),

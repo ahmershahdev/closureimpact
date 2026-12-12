@@ -48,6 +48,9 @@ The panel workflow accepts authorized local data and reviewed calendars for PSX,
 DFM and QSE. The published register contains selected notices from 2022–2026.
 [Prepare a market panel](docs/market-panel.md) · [Run the multi-event study](docs/multi-event-study.md)
 
+See the [case studies](docs/case-studies.md) and [synthetic benchmark](docs/benchmark.md) for
+reproducible estimates and a scoring format for other estimators.
+
 ## Build and preview the portfolio
 
 ```sh
