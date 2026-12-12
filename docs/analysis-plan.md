@@ -54,3 +54,13 @@ after known-effect recovery checks pass on synthetic data.
 The Ready Market series uses published market reports. Where a report gives only the market-wide
 share count, the study uses that figure as a proxy. Its precision varies by publisher. The
 event, windows, outcome scale and model follow the original specification.
+
+## 2026-12-12 · Cross-exchange comparisons
+
+Use the same baseline and event-window lengths on trading dates shared by the target and its
+comparison markets. Candidate donors must have stayed open on the closure date. The adjusted
+outcome is the change in the target log share count relative to the equal-weighted mean of
+donor log share counts. Estimate the pre-event gap trend on baseline sessions and flag a
+two-sided slope test with a p-value below 0.05. The test has limited power and the design
+assumes the gap would have stayed stable and the closure did not affect donors. Inference
+uses a Student-t interval with baseline and event noise under independent, comparable gaps.

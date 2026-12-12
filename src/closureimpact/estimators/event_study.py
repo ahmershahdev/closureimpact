@@ -46,7 +46,24 @@ def _log_volume(volume: pd.Series[float]) -> FloatArray:
     return np.asarray(np.log(values), dtype=np.float64)
 
 
-class EventStudy(BaseEstimator):  # type: ignore[misc]
+class WindowEstimator(BaseEstimator):  # type: ignore[misc]
+    _estimates: dict[Window, WindowEstimate]
+    _diagnostics: dict[str, float]
+
+    def effect(self, window: Window = "after") -> float:
+        self.check_is_fitted()
+        return self._estimates[window].log_effect
+
+    def interval(self, window: Window = "after", level: float = 0.95) -> tuple[float, float]:
+        self.check_is_fitted()
+        return self._estimates[window].interval(level)
+
+    def diagnostics(self) -> dict[str, float]:
+        self.check_is_fitted()
+        return self._diagnostics.copy()
+
+
+class EventStudy(WindowEstimator):
     def __init__(self, baseline_sessions: int = 20, window: int = 3) -> None:
         self.baseline_sessions = baseline_sessions
         self.window = window
@@ -92,7 +109,7 @@ class EventStudy(BaseEstimator):  # type: ignore[misc]
             )
             return WindowEstimate(effect, float(np.sqrt(variance)), float(result.df_resid))
 
-        self._estimates: dict[Window, WindowEstimate] = {
+        self._estimates = {
             "before": estimate(before),
             "after": estimate(after),
         }
@@ -104,18 +121,6 @@ class EventStudy(BaseEstimator):  # type: ignore[misc]
         }
         self._is_fitted = True
         return self
-
-    def effect(self, window: Window = "after") -> float:
-        self.check_is_fitted()
-        return self._estimates[window].log_effect
-
-    def interval(self, window: Window = "after", level: float = 0.95) -> tuple[float, float]:
-        self.check_is_fitted()
-        return self._estimates[window].interval(level)
-
-    def diagnostics(self) -> dict[str, float]:
-        self.check_is_fitted()
-        return self._diagnostics.copy()
 
 
 def _lag_one(residuals: FloatArray) -> float:
