@@ -40,7 +40,7 @@ Target: 2027-05-31. Find out how far each result can be trusted.
 
 Target: 2027-06-30. Something a reader can question.
 
-- [ ] Reproducible report: one command from data to figures
+- [x] Reproducible report: one command from data to figures
 - [ ] Streamlit app: choose a closure, see the estimate, the comparison group and the checks
 - [ ] Limitations section written for a reader without statistics training
 - [ ] Documentation, screenshots, walkthrough video, portfolio page

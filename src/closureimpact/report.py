@@ -1,0 +1,101 @@
+from __future__ import annotations
+
+import argparse
+import shutil
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+import pandas as pd
+from matplotlib.backends.backend_agg import FigureCanvasAgg
+from matplotlib.figure import Figure
+from mkdocs.commands.build import build
+from mkdocs.config import load_config
+
+from closureimpact.robustness import demo_results, psx_results
+
+
+def plot_estimates(results: pd.DataFrame, output: Path) -> None:
+    figure = Figure(figsize=(10, max(2.2, 0.56 * len(results) + 1.6)), layout="constrained")
+    FigureCanvasAgg(figure)
+    ax = figure.subplots()
+    positions = list(range(len(results)))
+    colors = {"failed": "#ac3e43", "inconclusive": "#775600", "passed": "#235aac"}
+    labels = []
+    for position, row in enumerate(results.to_dict(orient="records")):
+        effect, lower, upper = (
+            row[key]
+            for key in (
+                "effect_percent",
+                "lower_95_percent",
+                "upper_95_percent",
+            )
+        )
+        status = row["check_status"]
+        ax.errorbar(
+            effect,
+            position,
+            xerr=[[effect - lower], [upper - effect]],
+            fmt="o",
+            color=colors[status],
+            capsize=4,
+        )
+        labels.append(f"{row['case']} · {row['method']} · {status}")
+    ax.set_yticks(positions, labels)
+    ax.invert_yaxis()
+    ax.axvline(0, linestyle="--", color="#7b8595", linewidth=1)
+    ax.set_xlabel("Volume difference from forecast (%)")
+    ax.set_title("Estimates and 95% prediction intervals")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    figure.savefig(output, dpi=140, metadata={"Software": "ClosureImpact"})
+
+
+def _section(title: str, results: pd.DataFrame, name: str, assets: Path) -> str:
+    plot_estimates(results, assets / f"{name}.png")
+    results.to_csv(assets / f"{name}.csv", index=False)
+    return (
+        f"## {title}\n\n"
+        f"![Forest plot of estimates. See the CSV for exact values.](figures/{name}.png)\n\n"
+        f"[Download estimates, intervals and check flags](figures/{name}.csv)\n\n"
+    )
+
+
+def build_report(repo: Path, output: Path, input_csv: Path | None = None) -> Path:
+    output = output.resolve()
+    output.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix="closureimpact-report-") as temporary:
+        source = Path(temporary) / "docs"
+        shutil.copytree(repo / "docs", source)
+        report = (
+            "# Market closures and trading volume\n\n"
+            "How much trading moves into nearby sessions after a market unexpectedly closes?\n\n"
+            "The simulations use known effects. The donor shock tests whether a comparison "
+            "market can distort the estimate. Each plot carries the diagnostic status, "
+            "and each CSV includes adjusted probabilities and individual check flags.\n\n"
+        )
+        report += _section("Simulated estimates", demo_results(), "simulations", source / "figures")
+        if input_csv is not None:
+            report += _section("PSX Iqbal Day", psx_results(input_csv), "psx", source / "figures")
+        report += (
+            "Read the [published PSX case study](results/psx-iqbal-day-2022.md) and the "
+            "[analysis plan](analysis-plan.md) for the real-data sources and study windows.\n"
+        )
+        (source / "index.md").write_text(report, encoding="utf-8")
+        config = load_config(
+            config_file=str(repo / "mkdocs.yml"),
+            docs_dir=str(source),
+            site_dir=str(output / "report"),
+        )
+        build(config)
+    return output / "report" / "index.html"
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Build the ClosureImpact research report")
+    parser.add_argument("--output", type=Path, default=Path("build/site"))
+    parser.add_argument("--psx-csv", type=Path, help="Authorized local Ready Market share counts")
+    args = parser.parse_args()
+    print(build_report(Path.cwd(), args.output, args.psx_csv))
+
+
+if __name__ == "__main__":
+    main()
