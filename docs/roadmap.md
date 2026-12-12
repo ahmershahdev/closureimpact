@@ -8,7 +8,7 @@ and the README describes what now works.
 Target: 2027-03-31. One defensible estimate with an interval, checked on simulated data first.
 
 - [x] Package skeleton, CI, Ruff, mypy, coverage
-- [ ] Check which exchanges allow use of daily volume data; record the terms in `docs/data.md`
+- [x] Check which exchanges allow use of daily volume data; record the terms in `docs/data.md`
 - [ ] Closure register for one exchange with a source link per entry
 - [ ] Simulator with a known closure effect, holidays, trend and weekday pattern
 - [ ] Event-study estimator that recovers the simulated effect
