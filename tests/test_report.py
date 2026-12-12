@@ -1,0 +1,18 @@
+from pathlib import Path
+
+import pandas as pd
+
+from closureimpact.report import build_report
+
+
+def test_report_builds_from_simulated_data(tmp_path: Path) -> None:
+    repo = Path(__file__).resolve().parents[1]
+    path = build_report(repo, tmp_path)
+    assert path == tmp_path / "report" / "index.html"
+    assert "Market closures and trading volume" in path.read_text(encoding="utf-8")
+    image = path.parent / "figures" / "simulations.png"
+    assert image.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+    table = pd.read_csv(image.with_suffix(".csv"))
+    assert len(table) == 6
+    assert "failed" in table["check_status"].tolist()
+    assert not (image.parent / "psx.csv").exists()

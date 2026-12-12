@@ -23,7 +23,7 @@ jobs:
           enable-cache: true
           python-version: ${{ matrix.python-version }}
           version: '0.13.15'
-      - run: uv sync --locked --extra dev --no-build --no-install-project
+      - run: uv sync --locked --extra dev --extra report --no-build --no-install-project
       - run: uv build --wheel --no-build-isolation
       - run: uv run --no-sync python -m installer dist/*.whl
       - run: uv run --no-sync ruff check .

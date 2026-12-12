@@ -1,0 +1,15 @@
+site_name: ClosureImpact Research Report
+site_url: https://closureimpact.ahmershah.dev/report/
+repo_url: https://github.com/ahmershahdev/closureimpact
+docs_dir: docs
+site_dir: build/site/report
+strict: true
+
+nav:
+  - Results: index.md
+  - Analysis plan: analysis-plan.md
+  - PSX case study: results/psx-iqbal-day-2022.md
+  - Comparison methods: comparisons.md
+  - Robustness checks: robustness.md
+  - Data sources and terms: data.md
+  - Roadmap: roadmap.md

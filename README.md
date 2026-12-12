@@ -34,6 +34,16 @@ demonstrated on simulated data and can use authorized local exports.
 | M3 Robustness and uncertainty | 2027-05-31 | Find out how far each result can be trusted. |
 | M4 Report, app and v1.0.0 | 2027-06-30 | Something a reader can question. |
 
+## Build the research report
+
+```sh
+uv run --locked --extra report python -m closureimpact.report
+```
+
+Open `build/site/report/index.html` from a local HTTP server. Add `--psx-csv /path/to/ready-market.csv`
+to include figures from an authorized local file. The default report uses simulations.
+
+
 ## Stack
 
 Python, pandas, pgmpy, skpro, scikit-base, statsmodels, pytest, Streamlit, Quarto or MkDocs for the report,
