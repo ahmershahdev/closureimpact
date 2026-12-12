@@ -63,6 +63,6 @@ The study depends on authorized historical trading volumes and permission to pub
 ## M7 Testing and release hardening
 
 - [x] Publish maintainer details and verify website sharing metadata
-- [ ] Harden uploads and local container serving
+- [x] Harden uploads and local container serving
 - [ ] Exercise the site in isolated browser sessions and publish testing and architecture documentation
 - [ ] Publish the repository wiki with screenshots

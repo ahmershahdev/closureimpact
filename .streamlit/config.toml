@@ -11,3 +11,7 @@ gatherUsageStats = false
 
 [server]
 address = "127.0.0.1"
+enableCORS = true
+enableXsrfProtection = true
+maxUploadSize = 1
+maxMessageSize = 10

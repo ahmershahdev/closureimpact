@@ -2,12 +2,13 @@ from __future__ import annotations
 
 import base64
 from html import escape
+from os import getenv
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
 import pandas as pd
 import streamlit as st
 
+from closureimpact.data.uploads import prepare_psx_upload
 from closureimpact.robustness import demo_results, psx_results
 
 ROOT = Path(__file__).resolve().parent
@@ -20,14 +21,6 @@ REPO = "https://github.com/ahmershahdev/closureimpact"
 @st.cache_data(show_spinner=False)
 def simulation_table() -> pd.DataFrame:
     return demo_results()
-
-
-@st.cache_data(show_spinner=False)
-def uploaded_psx(contents: bytes) -> pd.DataFrame:
-    with TemporaryDirectory(prefix="closureimpact-upload-") as directory:
-        path = Path(directory) / "psx.csv"
-        path.write_bytes(contents)
-        return psx_results(path)
 
 
 def published_psx() -> pd.DataFrame:
@@ -73,13 +66,25 @@ def main() -> None:
         case = st.selectbox("Closure", CASES)
     if case == CASE_PSX:
         table = published_psx()
-        upload = st.file_uploader("Recompute from an authorized PSX CSV", type="csv")
-        if upload:
+        upload = st.file_uploader(
+            "Recompute from an authorized PSX CSV",
+            type=["csv", "gz"],
+            help="Use a UTF-8 CSV or .csv.gz up to 256 KiB. Gzip files may expand to 512 KiB.",
+        )
+        recomputed = False
+        if upload is not None:
             try:
-                table = uploaded_psx(upload.getvalue())
+                validated = prepare_psx_upload(
+                    upload.name, upload.getvalue(), getenv("CLOSUREIMPACT_CLAMD_HOST")
+                )
+                table = psx_results(validated)
+                recomputed = True
             except (OSError, ValueError) as error:
                 st.error(str(error))
-                st.stop()
+            except ArithmeticError:
+                st.error("The uploaded data could not produce a stable estimate.")
+        if recomputed:
+            st.caption("Showing the estimate recomputed from your uploaded data.")
         else:
             st.caption("Showing the published estimate for the closure on 9 November 2022.")
     else:
@@ -118,7 +123,9 @@ def main() -> None:
     )
     st.markdown(
         f"[Analysis plan]({REPO}/blob/main/docs/analysis-plan.md) · "
-        f"[Robustness results]({REPO}/blob/main/docs/robustness.md)"
+        f"[Robustness results]({REPO}/blob/main/docs/robustness.md) · "
+        "[Maintainer website](https://ahmershah.dev/) · "
+        "[Support email](mailto:support@ahmershah.dev)"
     )
 
 

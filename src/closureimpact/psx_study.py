@@ -3,6 +3,7 @@ from __future__ import annotations
 from datetime import date
 from math import expm1
 from pathlib import Path
+from typing import BinaryIO
 
 import pandas as pd
 
@@ -13,7 +14,7 @@ from closureimpact.estimators.event_study import EventStudy, Window
 PSX_EVENT_DATE = date(2022, 11, 9)
 
 
-def load_iqbal_volume(path: Path) -> pd.Series[float]:
+def load_iqbal_volume(path: Path | BinaryIO) -> pd.Series[float]:
     volume = PSXLoader().load(path)
     closure = pd.Timestamp(PSX_EVENT_DATE)
     if closure in volume.index and volume.loc[closure] != 0:
