@@ -24,3 +24,18 @@ one row per date. Volume is the exchange-wide share count for the cash equities 
 Use the Saudi Exchange Main Market and the DFM securities market. Preserve the export
 provenance and segment alongside the local file. The packaged registers cover selected
 closures, and calendar alignment requires a verified schedule for the study window.
+
+## Align calendars and currencies
+
+The panel keeps exchange closure status and unavailable observations in separate matrices.
+Supply reviewed closures for the whole analysis window alongside the selected registered
+events. The Saudi Exchange trades Sunday through Thursday. PSX and present-day DFM trade
+Monday through Friday. DFM switched to those hours at the start of 2022.
+[Saudi Exchange trading schedule](https://www.saudiexchange.sa/wps/portal/saudiexchange/rules-guidance/capital-market-overview/trading-cycle-and-times/) ·
+[DFM schedule change](https://feeds.dfm.ae/documents/2021/Dec/30/ff3314b0-7307-4ec0-bd54-e5bff11a50f7/DFM_PR_E_New%20working%20week_08_12_2021.pdf)
+
+Both comparison estimators use dates shared by the target and donors that stayed open on
+the closure date. A missing observation on an eligible session remains missing. Share
+counts have no currency. For traded-value analysis, use exchange-specific daily rates
+expressed as units of the chosen common currency per unit of local currency. Missing rates
+block conversion of the affected observation.
