@@ -18,6 +18,9 @@ def test_portfolio_contains_public_metadata_and_media(tmp_path: Path) -> None:
     schema = json.loads(match[1])
     assert schema["@graph"][0]["url"] == DOMAIN
     assert schema["@graph"][1]["@type"] == "SoftwareSourceCode"
+    assert schema["@graph"][1]["author"]["@id"] == schema["@graph"][2]["@id"]
+    assert schema["@graph"][2]["url"] == "https://ahmershah.dev/"
+    assert schema["@graph"][2]["email"] == "mailto:support@ahmershah.dev"
 
     sitemap = fromstring((tmp_path / "sitemap.xml").read_bytes())
     links = [loc.text for loc in sitemap.iter(f"{{{SITEMAP_NAMESPACE}}}loc")]
@@ -26,6 +29,13 @@ def test_portfolio_contains_public_metadata_and_media(tmp_path: Path) -> None:
     report = (tmp_path / "report" / "limitations" / "index.html").read_text(encoding="utf-8")
     assert f'rel="canonical" href="{DOMAIN}report/limitations/"' in report
     assert "scrollbar-width: thin" in report
+    for page in (homepage, report):
+        assert 'href="https://ahmershah.dev/"' in page
+        assert 'href="mailto:support@ahmershah.dev"' in page
+        assert "&copy; 2026 Syed Ahmer Shah" in page
+        assert f'property="og:image" content="{DOMAIN}assets/social.png"' in page
+        assert f'name="twitter:image" content="{DOMAIN}assets/social.png"' in page
+    assert f'property="og:url" content="{DOMAIN}report/limitations/"' in report
     assert len(links) == len(set(links))
     for link in links:
         assert link and link.startswith(DOMAIN)
@@ -34,6 +44,7 @@ def test_portfolio_contains_public_metadata_and_media(tmp_path: Path) -> None:
     assert (tmp_path / "llms.txt").read_text(encoding="utf-8").startswith("# ClosureImpact")
     full = (tmp_path / "llms-full.txt").read_text(encoding="utf-8")
     assert "A wide range leaves the direction uncertain" in full
+    assert "mailto:support@ahmershah.dev" in full
     assert full == (tmp_path / "llms-ful.txt").read_text(encoding="utf-8")
     for name in ("logo.png", "favicon.png", "social.png", "explorer.png", "psx-case.png"):
         assert (tmp_path / "assets" / name).read_bytes().startswith(b"\x89PNG\r\n\x1a\n")

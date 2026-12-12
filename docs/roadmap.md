@@ -59,3 +59,10 @@ The four-market workflow, diagnostics, and reproducible benchmark are ready for 
 The study depends on authorized historical trading volumes and permission to publish aggregate results.
 
 - [ ] Run and publish the multi-year empirical comparison. [Tracking issue](https://github.com/ahmershahdev/closureimpact/issues/28)
+
+## M7 Testing and release hardening
+
+- [x] Publish maintainer details and verify website sharing metadata
+- [ ] Harden uploads and local container serving
+- [ ] Exercise the site in isolated browser sessions and publish testing and architecture documentation
+- [ ] Publish the repository wiki with screenshots

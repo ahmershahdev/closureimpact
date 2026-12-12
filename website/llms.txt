@@ -15,3 +15,9 @@ ClosureImpact uses event studies, difference-in-differences, and synthetic contr
 ## Software
 
 - [Source repository](https://github.com/ahmershahdev/closureimpact): Local reproduction and contribution instructions.
+
+## Maintainer
+
+Maintained by [Syed Ahmer Shah](https://ahmershah.dev/). Contact [support@ahmershah.dev](mailto:support@ahmershah.dev) for project support.
+
+Copyright © 2026 Syed Ahmer Shah. [MIT License](https://github.com/ahmershahdev/closureimpact/blob/main/LICENSE).
