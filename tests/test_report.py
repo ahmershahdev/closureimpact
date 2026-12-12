@@ -31,5 +31,6 @@ def test_report_builds_from_simulated_data(tmp_path: Path) -> None:
     roadmap = (path.parent / "roadmap" / "index.html").read_text(encoding="utf-8")
     software, empirical = roadmap.split('id="m6-empirical-multi-market-study"', maxsplit=1)
     assert "Build reproducible case studies" in software
-    assert "Run and publish the multi-year empirical comparison" in empirical
+    assert "Deferred at project close" in empirical
+    assert "The multi-year empirical comparison was not run" in empirical
     assert "closureimpact/issues/28" in empirical

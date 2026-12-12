@@ -56,9 +56,10 @@ The four-market workflow, diagnostics, and reproducible benchmark are ready for 
 
 ## M6 Empirical multi-market study
 
-The study depends on authorized historical trading volumes and permission to publish aggregate results.
-
-- [ ] Run and publish the multi-year empirical comparison. [Tracking issue](https://github.com/ahmershahdev/closureimpact/issues/28)
+Deferred at project close. The multi-year empirical comparison was not run because authorized daily
+cash-equities volume and permission to publish aggregate results were unavailable for the four exchanges.
+The released project includes the PSX case study, the synthetic benchmark, and the workflow for authorized local data.
+[Study decision](https://github.com/ahmershahdev/closureimpact/issues/28)
 
 ## M7 Testing and release hardening
 

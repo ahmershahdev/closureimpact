@@ -41,7 +41,9 @@ Version 1.1.0 includes the redesigned research report, four-market synthetic ben
 and verified local Docker preview. [GitHub releases](https://github.com/ahmershahdev/closureimpact/releases)
 
 Version 1.0.0 covers M1 through M4. M5 completes the four-market comparison software and
-synthetic benchmark. The real-data study is tracked in [M6](docs/roadmap.md#m6-empirical-multi-market-study).
+synthetic benchmark. The multi-year empirical study was deferred at project close because
+licensed historical volume data and publication permission were unavailable.
+[Study decision](https://github.com/ahmershahdev/closureimpact/issues/28)
 
 The first PSX case study covers the November 2022 Iqbal Day
 closure. The comparison workflow uses common trading sessions across PSX, Saudi Exchange
@@ -58,7 +60,7 @@ demonstrated on simulated data and can use authorized local exports.
 | M3 Robustness and uncertainty | 2027-05-31 | Find out how far each result can be trusted. |
 | M4 Report, app and v1.0.0 | 2027-06-30 | Something a reader can question. |
 | M5 Multi-market evidence and replication | Complete | Four-market software and synthetic benchmark ready for testing. |
-| M6 Empirical multi-market study | Pending data access | Run and publish the authorized comparison. |
+| M6 Empirical multi-market study | Deferred | Authorized daily volume and publication permission were unavailable. |
 | M7 Testing and release hardening | Complete | Container preview, browser coverage, and upload security. |
 
 ## Project material
