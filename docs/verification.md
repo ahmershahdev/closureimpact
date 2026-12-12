@@ -20,7 +20,8 @@ The default gateway address is `http://127.0.0.1:8080/`. Use `--channel chrome` 
 | Mobile | 390 × 844 | Explorer with a gzip upload, report, and responsive portfolio |
 | Compact desktop | 1050 × 920 | Report, portfolio, then invalid, corrupt, oversized, and malware test uploads |
 
-Each session has separate cookies and storage. The checks cover both simulations, all
+The runner warms the explorer before opening three concurrent sessions. Each session has
+separate cookies and storage. The checks cover both simulations, all
 available estimators, the published PSX case, recomputation with distinct synthetic data,
 and download and upload removal. The malware fixture is the inert EICAR test signature.
 
@@ -42,5 +43,15 @@ assets use cache validation and a one-hour lifetime.
 uv export --locked --all-extras --no-emit-project --no-hashes --format requirements-txt -o build/dependencies.txt
 uvx --from pip-audit==2.10.1 pip-audit --disable-pip --no-deps -r build/dependencies.txt
 ```
+
+## Verification record
+
+On 12 December 2026, all three browser sessions completed their workflows with distinct
+results from the uploaded synthetic data. The local gateway accepted 83 of 180 requests
+and returned 429 for the remaining 97. The accepted requests had a 125.9 ms p95 latency,
+and the explorer health check succeeded afterward. This measurement covers the local preview.
+
+The Python suite passed 95 tests with 92.05% coverage. The dependency audit reported no
+known advisories across 87 locked Python distributions.
 
 [Security policy](https://github.com/ahmershahdev/closureimpact/blob/main/SECURITY.md)

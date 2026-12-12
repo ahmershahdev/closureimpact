@@ -16,7 +16,7 @@ from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
-from playwright.async_api import Browser, Page, Route, async_playwright, expect
+from playwright.async_api import Browser, Page, Route, TimeoutError, async_playwright, expect
 
 PSX = "PSX Iqbal Day 2022"
 EVENT = "Event study"
@@ -133,9 +133,17 @@ async def report(page: Page, output: Path | None = None) -> None:
 async def select(page: Page, label: str, value: str) -> None:
     field = page.get_by_test_id("stSelectbox").filter(has_text=label)
     combobox = field.get_by_role("combobox")
-    await combobox.click()
-    await page.get_by_role("option", name=value, exact=True).click()
+    option = page.get_by_role("option", name=value, exact=True)
+    if await combobox.get_attribute("aria-expanded") != "true":
+        await combobox.press("ArrowDown")
+    try:
+        await option.click(timeout=5000)
+    except TimeoutError:
+        if await combobox.get_attribute("aria-expanded") != "true":
+            await combobox.press("ArrowDown")
+        await option.click()
     await expect(combobox).to_have_value(value)
+    await expect(combobox).to_have_attribute("aria-expanded", "false")
 
 
 async def upload(page: Page, name: str, data: bytes) -> None:
@@ -368,7 +376,6 @@ async def review(base: str, output: Path, channel: str | None) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Exercise the local Docker preview")
     parser.add_argument("--base", default="http://127.0.0.1:8080/")
-    parser.add_argument("--output", type=Path, default=Path("build/qa"))
     parser.add_argument("--channel", choices=["chrome", "msedge"])
     args = parser.parse_args()
     parsed = urlsplit(args.base)
@@ -381,8 +388,15 @@ def main() -> None:
         or parsed.fragment
     ):
         parser.error("Use a loopback HTTP origin for local testing.")
-    args.output.mkdir(parents=True, exist_ok=True)
-    asyncio.run(review(args.base.rstrip("/") + "/", args.output, args.channel))
+    repo = Path(__file__).resolve().parents[1]
+    output = (repo / "build" / "qa").resolve()
+    if not output.is_relative_to(repo):
+        parser.error("The screenshot directory must stay within the repository.")
+    for name in ("portfolio.png", "report.png", "explorer.png", "mobile.png"):
+        if (output / name).is_symlink():
+            parser.error(f"The screenshot path must be a regular file: {name}")
+    output.mkdir(parents=True, exist_ok=True)
+    asyncio.run(review(args.base.rstrip("/") + "/", output, args.channel))
 
 
 if __name__ == "__main__":
