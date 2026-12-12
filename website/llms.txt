@@ -17,6 +17,13 @@ ClosureImpact uses event studies, difference-in-differences, and synthetic contr
 - [Source repository](https://github.com/ahmershahdev/closureimpact): Local reproduction and contribution instructions.
 - [Project wiki](https://github.com/ahmershahdev/closureimpact/wiki): Quick start, architecture, testing, and screenshots.
 
+## Project material
+
+- [Portfolio project](https://ahmershah.dev/projects/closureimpact): Screenshots, implementation notes, and source links.
+- [Video walkthrough](https://ahmershah.dev/projects/closureimpact/walkthrough-720.mp4): Narrated, captioned tour of the report and explorer.
+- [Case study](https://ahmershah.dev/blogs/closureimpact-case-study-market-closure-volume): Research decisions, the PSX result, and local verification.
+- [Article](https://ahmershah.dev/blogs/a-trading-rebound-can-fail-its-own-checks): How a donor shock can distort a statistically significant estimate.
+
 ## Maintainer
 
 Maintained by [Syed Ahmer Shah](https://ahmershah.dev/). Contact [support@ahmershah.dev](mailto:support@ahmershah.dev) for project support.

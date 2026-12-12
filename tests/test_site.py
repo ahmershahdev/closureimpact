@@ -72,11 +72,21 @@ def test_portfolio_contains_public_metadata_and_media(tmp_path: Path) -> None:
     assert "# Verification guide" in full
     assert DOMAIN + "report/verification/" in full
     assert "https://github.com/ahmershahdev/closureimpact/wiki" in full
+    for related in (
+        "/projects/closureimpact",
+        "/projects/closureimpact/walkthrough-720.mp4",
+        "/blogs/closureimpact-case-study-market-closure-volume",
+        "/blogs/a-trading-rebound-can-fail-its-own-checks",
+    ):
+        assert f"https://ahmershah.dev{related}" in full
     assert full == (tmp_path / "llms-ful.txt").read_text(encoding="utf-8")
     for name in ("logo.png", "favicon.png", "social.png", "explorer.png", "psx-case.png"):
         assert (tmp_path / "assets" / name).read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
     video = (tmp_path / "assets" / "walkthrough.mp4").read_bytes()
     assert video[4:8] == b"ftyp"
+    poster = (tmp_path / "assets" / "walkthrough-poster.webp").read_bytes()
+    assert poster[:4] == b"RIFF" and poster[8:12] == b"WEBP"
+    assert 'poster="./assets/walkthrough-poster.webp"' in homepage
     assert (
         (tmp_path / "assets" / "walkthrough.vtt").read_text(encoding="utf-8").startswith("WEBVTT")
     )
