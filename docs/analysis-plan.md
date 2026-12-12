@@ -103,3 +103,30 @@ Sum signed value gaps before and after the closure and on open comparison market
 within the supplied window. Subtract these from the target's expected closure-day
 value. Interpret the remainder as unrecovered activity within this window and market
 set. Market-level observations cannot trace individual orders or show permanent loss.
+
+## 2026-12-12 · Multi-event specification
+
+Use reviewed local schedules and daily cash-equities shares. A closure episode joins sessions
+with the same notice, market, reason and classification when no trading occurs between them.
+A donor must have traded on every recorded closure session. Weekends and other scheduled
+closings remain distinct from unavailable observations. Preserve the source provenance and
+report all candidates that could not be estimated.
+
+Fit both comparison estimators on the 40 shared sessions immediately before the 10-session
+lead window. Use that same baseline and donor set for the first 3 and first 10 shared open
+sessions after each episode. Require support for both horizons and exclude episodes with a
+second reviewed target closure within the analysis span. Anticipation that starts before
+the lead window can affect the baseline. The comparison uses a target-donor gap in log
+shares. Summaries by planned or surprise and by notice band describe the set of available
+estimates, including flagged estimates. They do not identify an effect of advance notice.
+
+Test each open donor's average log-volume contrast across the exact closure dates using
+its own weekday-and-trend forecast. Fit it on 40 of the donor's sessions and reserve the
+10 sessions directly preceding the episode. Apply Holm correction across all estimated
+donor-episode anomalies at 0.05. Flag comparison estimates with a corrected donor anomaly.
+A donor anomaly can also reflect shared news. Treat a missing donor check as inconclusive.
+Report pre-trend, held-out fit and donor-deletion diagnostics. The last two use 0.10 in log
+units as a descriptive threshold. Apply a separate Holm adjustment across all estimated
+post-closure comparisons, including both horizons and both methods. The model intervals
+assume baseline stability and independent errors. Group summaries have no separate causal
+interpretation and are sensitive to event and data availability.
