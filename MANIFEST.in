@@ -1,0 +1,6 @@
+include AGENTS.md CITATION.cff CODE_OF_CONDUCT.md CONTRIBUTING.md SECURITY.md
+include app.py mkdocs.yml uv.lock
+include .streamlit/config.toml
+graft app_assets
+graft docs
+graft website

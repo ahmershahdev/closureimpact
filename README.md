@@ -27,7 +27,7 @@ causal inference with pgmpy and uncertainty evaluation with skpro.
 
 ## Status
 
-M1 through M3 are complete. The first PSX case study covers the November 2022 Iqbal Day
+M1 through M4 are complete with version 1.0.0. The first PSX case study covers the November 2022 Iqbal Day
 closure. The comparison workflow uses common trading sessions across PSX, Saudi Exchange
 and Dubai Financial Market. The robustness table shows failed and unavailable checks
 and reports Holm-adjusted p-values. The comparisons and volume accounting are
@@ -86,6 +86,10 @@ GitHub Actions.
 ## Out of scope
 
 Price prediction, trading signals, investment advice.
+
+## Citation
+
+See [CITATION.cff](CITATION.cff) for the recommended software citation.
 
 ## License
 
