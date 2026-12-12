@@ -130,11 +130,11 @@ loopback. It includes the malware scanner and request limits. See the
 <table>
 <tr>
   <td align="center" width="50%"><strong>Portfolio</strong><br><img src="docs/screenshots/portfolio.png" alt="Homepage with the PSX evidence card" width="450"></td>
-  <td align="center" width="50%"><strong>Research report</strong><br><img src="docs/screenshots/report.png" alt="Case studies and reproducibility downloads" width="450"></td>
+  <td align="center" width="50%"><strong>Research report</strong><br><img src="docs/screenshots/report.png" alt="Research report with the PSX estimate, prediction interval, and study navigation" width="450"></td>
 </tr>
 <tr>
   <td align="center" width="50%"><strong>Desktop explorer</strong><br><img src="docs/screenshots/explorer.png" alt="Closure and estimator controls with diagnostic results" width="450"></td>
-  <td align="center" width="50%"><strong>Mobile explorer</strong><br><img src="docs/screenshots/mobile.png" alt="PSX explorer and upload controls at phone width" width="245"></td>
+  <td align="center" width="50%"><strong>Mobile research report</strong><br><img src="docs/screenshots/mobile.png" alt="Research report and its PSX evidence card at phone width" width="245"></td>
 </tr>
 </table>
 

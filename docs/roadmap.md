@@ -66,3 +66,8 @@ The study depends on authorized historical trading volumes and permission to pub
 - [x] Harden uploads and local container serving
 - [x] Exercise the site in isolated browser sessions and publish testing and architecture documentation
 - [x] Publish the repository wiki with screenshots
+
+## M8 Research report and portfolio release
+
+- [x] Improve the report’s reading layout, navigation, and presentation of uncertainty
+- [ ] Publish the portfolio case study, article, walkthrough, and v1.1.0 release

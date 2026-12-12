@@ -28,9 +28,23 @@ def test_portfolio_contains_public_metadata_and_media(tmp_path: Path) -> None:
     assert DOMAIN + "report/limitations/" in links
     assert DOMAIN + "report/verification/" in links
     report = (tmp_path / "report" / "limitations" / "index.html").read_text(encoding="utf-8")
+    report_home = (tmp_path / "report" / "index.html").read_text(encoding="utf-8")
+    report_css = (tmp_path / "report" / "css" / "research.css").read_text(encoding="utf-8")
     assert f'rel="canonical" href="{DOMAIN}report/limitations/"' in report
-    assert "scrollbar-width: thin" in report
+    assert 'href="../css/research.css"' in report
+    assert "scrollbar-width: thin" in report_css
     assert 'class="dropdown-item"' in report
+    assert report_home.count("<h1") == 1
+    assert report_home.count('<meta name="description"') == 1
+    assert 'property="og:title" content="Market closures and trading volume | ClosureImpact"' in (
+        report_home
+    )
+    assert 'id="report-title">Market closures and trading volume' in report_home
+    assert 'href="#simulated-estimates"' in report_home
+    assert 'id="simulated-estimates"' in report_home
+    assert "95% prediction interval. The direction is uncertain." in report_home
+    assert '<nav class="report-pagination" aria-label="Adjacent chapters">' in report
+    assert (tmp_path / "report" / "assets" / "logo.png").is_file()
     for page in (homepage, report):
         assert 'href="https://ahmershah.dev/"' in page
         assert 'href="mailto:support@ahmershah.dev"' in page
@@ -43,6 +57,9 @@ def test_portfolio_contains_public_metadata_and_media(tmp_path: Path) -> None:
     search = (tmp_path / "report" / "search" / "main.js").read_text(encoding="utf-8")
     assert 'search_input.addEventListener("input", doSearch);' in search
     assert "getSearchTermFromLocation() || (search_input && search_input.value)" in search
+    report_script = (tmp_path / "report" / "js" / "base.js").read_text(encoding="utf-8")
+    assert "querySelector('a[rel=\"next\"]')" in report_script
+    assert "querySelector('a[rel=\"prev\"]')" in report_script
     assert len(links) == len(set(links))
     for link in links:
         assert link and link.startswith(DOMAIN)
