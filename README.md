@@ -1,4 +1,14 @@
-# ClosureImpact
+<p align="center">
+  <img src="app_assets/logo.png" alt="ClosureImpact logo" width="112">
+</p>
+
+<h1 align="center">ClosureImpact</h1>
+
+<p align="center">
+  <a href="https://ahmershah.dev/">Maintainer website</a> ·
+  <a href="mailto:support@ahmershah.dev">Project support</a> ·
+  <a href="https://github.com/ahmershahdev/closureimpact/wiki">Project wiki</a>
+</p>
 
 Measures what a market closure does to trading. When an exchange shuts for a day nobody planned for, does the volume
 move to the days around it, go elsewhere, or disappear?
@@ -46,6 +56,7 @@ demonstrated on simulated data and can use authorized local exports.
 | M4 Report, app and v1.0.0 | 2027-06-30 | Something a reader can question. |
 | M5 Multi-market evidence and replication | Complete | Four-market software and synthetic benchmark ready for testing. |
 | M6 Empirical multi-market study | Pending data access | Run and publish the authorized comparison. |
+| M7 Testing and release hardening | Local verification | Container preview, browser coverage, and upload security. |
 
 ## Multi-market research
 
@@ -78,7 +89,7 @@ build can be hosted there in the future.
 uv run --locked --extra app streamlit run app.py
 ```
 
-Choose a simulated closure or the published PSX case. Upload an authorized `date,volume` CSV
+Choose a simulated closure or the published PSX case. Upload an authorized `date,volume` CSV or gzip-compressed `.csv.gz`
 to recompute the PSX result locally.
 
 
@@ -94,8 +105,106 @@ to include figures from an authorized local file. The default report uses simula
 
 ## Stack
 
-Python, pandas, pgmpy, skpro, scikit-base, statsmodels, pytest, Streamlit, Quarto or MkDocs for the report,
-GitHub Actions.
+| Layer | Tools |
+| --- | --- |
+| Analysis | Python, pandas, NumPy, SciPy, statsmodels |
+| Causal design and estimator interfaces | pgmpy, skpro, scikit-base |
+| Visualization and documentation | Streamlit, MkDocs, Matplotlib |
+| Local container preview | Docker Compose, Nginx, ClamAV |
+| Quality checks | uv, pytest, Ruff, mypy, Playwright, pip-audit, GitHub Actions |
+
+
+## Run the container preview
+
+```sh
+docker compose up --build -d --wait
+```
+
+Open the [portfolio](http://127.0.0.1:8080/), [research report](http://127.0.0.1:8080/report/),
+or [interactive explorer](http://127.0.0.1:8080/explorer/). The Compose preview binds to
+loopback. It includes the malware scanner and request limits. See the
+[verification guide](docs/verification.md) for the browser and security checks.
+
+## Screenshots
+
+<table>
+<tr>
+  <td align="center" width="50%"><strong>Portfolio</strong><br><img src="docs/screenshots/portfolio.png" alt="Homepage with the PSX evidence card" width="450"></td>
+  <td align="center" width="50%"><strong>Research report</strong><br><img src="docs/screenshots/report.png" alt="Case studies and reproducibility downloads" width="450"></td>
+</tr>
+<tr>
+  <td align="center" width="50%"><strong>Desktop explorer</strong><br><img src="docs/screenshots/explorer.png" alt="Closure and estimator controls with diagnostic results" width="450"></td>
+  <td align="center" width="50%"><strong>Mobile explorer</strong><br><img src="docs/screenshots/mobile.png" alt="PSX explorer and upload controls at phone width" width="245"></td>
+</tr>
+</table>
+
+## Architecture
+
+```mermaid
+flowchart LR
+  Browser --> Gateway["Nginx on loopback"]
+  Gateway --> Site["Portfolio and MkDocs report"]
+  Gateway <-->|"HTTP and WebSocket"| Explorer["Streamlit explorer"]
+  Explorer -->|"Bounded CSV or gzip upload"| Validator["Content validation"]
+  Validator --> Scanner["ClamAV in Docker"]
+  Validator --> Analysis["Python estimators and diagnostics"]
+  CSV["Authorized local datasets"] --> Analysis
+  Registry["Reviewed closure notices"] --> Analysis
+  Analysis --> Site
+```
+
+The data model describes relationships among files and in-memory records.
+
+```mermaid
+erDiagram
+  EXCHANGE ||--o{ CALENDAR_DAY : defines
+  EXCHANGE ||--o{ CLOSURE_EPISODE : experiences
+  CLOSURE_EPISODE ||--|{ CLOSURE_DAY : groups
+  CALENDAR_DAY ||--o| VOLUME_OBSERVATION : has
+  CALENDAR_DAY ||--o| CLOSURE_DAY : classifies
+  CLOSURE_EPISODE ||--o{ COMPARISON : anchors
+  COMPARISON ||--o{ DIAGNOSTIC : records
+
+  CALENDAR_DAY {
+    string exchange
+    date trading_date
+    boolean is_open
+  }
+  VOLUME_OBSERVATION {
+    string exchange
+    date trading_date
+    float volume_shares
+  }
+  CLOSURE_EPISODE {
+    string exchange
+    date first_closed
+    date last_closed
+    date announced_on
+    string kind
+  }
+  COMPARISON {
+    string episode
+    string method
+    int horizon
+    float estimate
+  }
+```
+
+## Causal assumptions
+
+```mermaid
+flowchart LR
+  Weekday --> Closure
+  Weekday --> Volume["Log trading volume"]
+  Time["Calendar time"] --> Closure
+  Time --> Volume
+  Closure --> Anticipation
+  Anticipation --> Volume
+  Closure --> Volume
+```
+
+The adjustment set uses weekday and calendar time. See the
+[analysis plan](docs/analysis-plan.md) for the estimand and assumptions.
 
 ## Out of scope
 

@@ -20,6 +20,7 @@ PUBLIC_DOCS = (
     "multi-event-study.md",
     "case-studies.md",
     "benchmark.md",
+    "verification.md",
 )
 
 
