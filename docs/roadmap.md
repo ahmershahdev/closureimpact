@@ -11,7 +11,7 @@ Target: 2027-03-31. One defensible estimate with an interval, checked on simulat
 - [x] Check which exchanges allow use of daily volume data; record the terms in `docs/data.md`
 - [x] Closure register for one exchange with a source link per entry
 - [x] Simulator with a known closure effect, holidays, trend and weekday pattern
-- [ ] Event-study estimator that recovers the simulated effect
+- [x] Event-study estimator that recovers the simulated effect
 - [ ] Causal graph and analysis plan written before touching real data
 - [ ] First real estimate with an interval and a plain-language summary
 
