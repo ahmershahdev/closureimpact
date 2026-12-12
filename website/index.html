@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081226">
+  <title>ClosureImpact | What happens when markets close?</title>
+  <meta name="description" content="ClosureImpact studies whether trading volume moves to nearby sessions or other exchanges after a market closure.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://closureimpact.ahmershah.dev/">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ClosureImpact">
+  <meta property="og:title" content="ClosureImpact | What happens when markets close?">
+  <meta property="og:description" content="Explore the evidence on trading volume around exchange closures.">
+  <meta property="og:url" content="https://closureimpact.ahmershah.dev/">
+  <meta property="og:image" content="https://closureimpact.ahmershah.dev/assets/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ClosureImpact logo and market closure research title on a blue background">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ClosureImpact | What happens when markets close?">
+  <meta name="twitter:description" content="Explore the evidence on trading volume around exchange closures.">
+  <meta name="twitter:image" content="https://closureimpact.ahmershah.dev/assets/social.png">
+  <meta name="twitter:image:alt" content="ClosureImpact logo and market closure research title">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://closureimpact.ahmershah.dev/#website",
+          "url": "https://closureimpact.ahmershah.dev/",
+          "name": "ClosureImpact",
+          "inLanguage": "en",
+          "description": "Research on changes in trading volume around market closures."
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "@id": "https://closureimpact.ahmershah.dev/#source",
+          "name": "ClosureImpact",
+          "url": "https://closureimpact.ahmershah.dev/",
+          "codeRepository": "https://github.com/ahmershahdev/closureimpact",
+          "programmingLanguage": "Python",
+          "license": "https://opensource.org/license/mit"
+        }
+      ]
+    }
+  </script>
+  <link rel="stylesheet" href="./assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="./" aria-label="ClosureImpact home">
+        <img src="./assets/logo.png" width="44" height="44" alt=""><span>Closure<strong>Impact</strong></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#methods">Methods</a>
+        <a href="#walkthrough">Walkthrough</a>
+        <a href="https://github.com/ahmershahdev/closureimpact">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Where does trading go when a market <em>closes?</em></h1>
+        <p>ClosureImpact studies whether trading shifts to nearby sessions, moves to other exchanges, or goes unrecovered within the study window.</p>
+        <div class="actions">
+          <a class="button primary" href="./report/">Read the research report</a>
+          <a class="button" href="#walkthrough">Watch the walkthrough</a>
+        </div>
+      </div>
+      <figure class="evidence">
+        <p class="case-label">PSX · Iqbal Day 2022</p>
+        <div class="rate">+39.4<span>%</span></div>
+        <p>Estimated volume above forecast over the first three open sessions</p>
+        <div class="interval" aria-hidden="true">
+          <div class="range"><i></i><b></b></div>
+          <span>−20%</span><span>+130%</span>
+        </div>
+        <figcaption>95% prediction interval from −13.9% to +125.8%. The direction is uncertain.</figcaption>
+        <span class="badge">Sensitivity check failed</span>
+      </figure>
+    </section>
+    <section id="methods" class="section" aria-labelledby="methods-title">
+      <div class="section-heading"><h2 id="methods-title">From calendars to evidence</h2>
+      <p>Built for the European Summer of Code portfolio, ClosureImpact turns exchange calendar work into a testable causal research question.</p></div>
+      <div class="methods">
+        <article><h3>Event study</h3><p>Compare trading with the same market’s usual patterns before a closure.</p></article>
+        <article><h3>Difference-in-differences</h3><p>Compare the change with markets that stayed open and check whether they moved similarly before the closure.</p></article>
+        <article><h3>Synthetic control</h3><p>Combine comparison exchanges into a baseline that matches the closed market’s earlier behavior.</p></article>
+      </div>
+      <a class="text-link" href="./report/limitations/">What the estimates can tell us <span aria-hidden="true">↗</span></a>
+    </section>
+    <section id="walkthrough" class="section" aria-labelledby="walkthrough-title">
+      <div class="section-heading"><h2 id="walkthrough-title">Explore a closure</h2>
+      <p>Switch methods, inspect the comparison group and see which checks failed. The walkthrough uses the local Streamlit explorer.</p></div>
+      <video controls playsinline preload="metadata" poster="./assets/explorer.png" aria-label="ClosureImpact walkthrough">
+        <source src="./assets/walkthrough.mp4" type="video/mp4">
+        <track kind="captions" srclang="en" label="English" src="./assets/walkthrough.vtt">
+        <a href="./assets/walkthrough.mp4">Download the walkthrough video</a>
+      </video>
+      <div class="guide-links">
+        <a href="./assets/explorer.png">Simulation screenshot</a>
+        <a href="./assets/psx-case.png">PSX case screenshot</a>
+        <a href="./report/robustness/">Robustness results</a>
+        <a href="https://github.com/ahmershahdev/closureimpact#run-the-local-explorer">Run locally</a>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer">
+    <p>ClosureImpact · Open-source research software</p>
+    <a href="./llms.txt">Documentation index for language models</a>
+  </footer>
+</body>
+</html>

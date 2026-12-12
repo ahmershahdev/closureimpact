@@ -1,0 +1,44 @@
+import json
+import re
+from pathlib import Path
+from xml.etree.ElementTree import fromstring
+
+from closureimpact.site import DOMAIN, SITEMAP_NAMESPACE, build_site
+
+
+def test_portfolio_contains_public_metadata_and_media(tmp_path: Path) -> None:
+    repo = Path(__file__).resolve().parents[1]
+    path = build_site(repo, tmp_path)
+    homepage = path.read_text(encoding="utf-8")
+    assert f'rel="canonical" href="{DOMAIN}"' in homepage
+    assert f'property="og:url" content="{DOMAIN}"' in homepage
+    assert 'name="twitter:card" content="summary_large_image"' in homepage
+    match = re.search(r'<script type="application/ld\+json">(.*?)</script>', homepage, re.S)
+    assert match
+    schema = json.loads(match[1])
+    assert schema["@graph"][0]["url"] == DOMAIN
+    assert schema["@graph"][1]["@type"] == "SoftwareSourceCode"
+
+    sitemap = fromstring((tmp_path / "sitemap.xml").read_bytes())
+    links = [loc.text for loc in sitemap.iter(f"{{{SITEMAP_NAMESPACE}}}loc")]
+    assert DOMAIN in links
+    assert DOMAIN + "report/limitations/" in links
+    report = (tmp_path / "report" / "limitations" / "index.html").read_text(encoding="utf-8")
+    assert f'rel="canonical" href="{DOMAIN}report/limitations/"' in report
+    assert "scrollbar-width: thin" in report
+    assert len(links) == len(set(links))
+    for link in links:
+        assert link and link.startswith(DOMAIN)
+        assert (tmp_path / link.removeprefix(DOMAIN) / "index.html").is_file()
+    assert DOMAIN + "sitemap.xml" in (tmp_path / "robots.txt").read_text(encoding="utf-8")
+    assert (tmp_path / "llms.txt").read_text(encoding="utf-8").startswith("# ClosureImpact")
+    full = (tmp_path / "llms-full.txt").read_text(encoding="utf-8")
+    assert "A wide range leaves the direction uncertain" in full
+    assert full == (tmp_path / "llms-ful.txt").read_text(encoding="utf-8")
+    for name in ("logo.png", "favicon.png", "social.png", "explorer.png", "psx-case.png"):
+        assert (tmp_path / "assets" / name).read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+    video = (tmp_path / "assets" / "walkthrough.mp4").read_bytes()
+    assert video[4:8] == b"ftyp"
+    assert (
+        (tmp_path / "assets" / "walkthrough.vtt").read_text(encoding="utf-8").startswith("WEBVTT")
+    )

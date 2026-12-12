@@ -9,6 +9,14 @@ Comparing volume before and after a closure mixes the closure with everything el
 Pakistan and the Gulf are a useful test: the same holiday can close them on different days, and some closures are
 announced only a day or two ahead.
 
+## Why ClosureImpact exists
+
+ClosureImpact grew out of work on exchange calendars for the `holidays` library and MarketClock.
+Calendars identify which trading sessions were lost. ClosureImpact asks whether that activity moved
+to nearby days or other exchanges. The project was built for an ESoC portfolio to demonstrate
+causal inference with pgmpy and uncertainty evaluation with skpro.
+
+
 ## What makes it different
 
 - Separates planned closures from surprise ones by using the announcement date, not only the closing date
@@ -33,6 +41,22 @@ demonstrated on simulated data and can use authorized local exports.
 | M2 Comparison groups across exchanges | 2027-04-30 | Use markets that stayed open as the comparison. |
 | M3 Robustness and uncertainty | 2027-05-31 | Find out how far each result can be trusted. |
 | M4 Report, app and v1.0.0 | 2027-06-30 | Something a reader can question. |
+
+## Build and preview the portfolio
+
+```sh
+uv run --locked --extra report python -m closureimpact.site
+uv run --locked python -m http.server --bind 127.0.0.1 --directory build/site 8000
+```
+
+The one-page portfolio is available at [localhost:8000](http://127.0.0.1:8000/).
+The complete report is at [localhost:8000/report/](http://127.0.0.1:8000/report/).
+The site uses `https://closureimpact.ahmershah.dev/` for public canonical URLs so the same
+build can be hosted there in the future.
+
+[Run the explorer](#run-the-local-explorer) · [Limitations](docs/limitations.md) ·
+[Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md)
+
 
 ## Run the local explorer
 
