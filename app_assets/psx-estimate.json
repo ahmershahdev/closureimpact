@@ -1,0 +1,15 @@
+[
+  {
+    "case": "PSX Iqbal Day 2022",
+    "method": "Event study",
+    "effect_percent": 39.41913234460275,
+    "lower_95_percent": -13.90887564011954,
+    "upper_95_percent": 125.78046933697694,
+    "p_value": 0.1614233449212898,
+    "holm_p_value": 0.1614233449212898,
+    "holm_reject": false,
+    "check_status": "failed",
+    "failed_checks": "unmeasured confounding",
+    "unavailable_checks": "placebo dates, placebo exchanges, volume calibration"
+  }
+]
