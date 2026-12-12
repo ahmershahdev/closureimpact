@@ -23,7 +23,7 @@ Target: 2027-04-30. Use markets that stayed open as the comparison.
 - [x] Difference-in-differences with pre-trend checks
 - [x] Synthetic control built from open exchanges
 - [x] Handle different weekends (Friday and Saturday, Saturday and Sunday), currencies and missing days
-- [ ] Planned against surprise closures, split by days of notice
+- [x] Planned against surprise closures, split by days of notice
 
 ## M3 Robustness and uncertainty
 

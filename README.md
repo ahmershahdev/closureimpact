@@ -19,10 +19,12 @@ announced only a day or two ahead.
 
 ## Status
 
-M1 is complete. The event study recovers known effects on simulated data and gives a first
-estimate for the November 2022 Iqbal Day closure in Pakistan. The estimate points to higher
-volume after the closure, with an interval wide enough to include lower volume.
-[PSX estimate and reproduction instructions](docs/results/psx-iqbal-day-2022.md) ·
+M1 and M2 are complete. The first PSX case study gives a single-market estimate for the
+November 2022 Iqbal Day closure. The comparison workflow adds Saudi Exchange and Dubai
+Financial Market, calendar-aligned difference-in-differences and synthetic control, and
+planned and surprise groups by days of notice. The comparison estimators are tested on
+simulated effects and accept authorized local market data.
+[PSX estimate](docs/results/psx-iqbal-day-2022.md) · [Comparison workflow](docs/comparisons.md) ·
 [Analysis plan](docs/analysis-plan.md) · [Roadmap](docs/roadmap.md)
 
 | Milestone | Target | Result |
